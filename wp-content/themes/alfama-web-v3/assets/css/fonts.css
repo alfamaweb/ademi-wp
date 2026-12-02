@@ -1,0 +1,60 @@
+/*
+ * Fontes do projeto ADEMI-SE.
+ *
+ * Montserrat: self-hosted (subconjunto latin, cobre acentuação do português),
+ * sem request ao Google Fonts. Licença OFL em assets/fonts/montserrat-LICENSE.txt.
+ *
+ * Gotham: fonte comercial usada nos títulos do Figma. O tema não distribui os
+ * arquivos — só declara local(), que resolve quando a fonte está instalada na
+ * máquina. Com a licença web em mãos, coloque os .woff2 em assets/fonts/ e
+ * acrescente url("../fonts/gotham-medium.woff2") format("woff2") no src
+ * abaixo. Sem ela, os títulos caem para Montserrat (ver --aw-fonte-titulo).
+ */
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../fonts/montserrat-latin-300-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/montserrat-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/montserrat-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/montserrat-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Gotham";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Gotham Book"), local("Gotham-Book");
+}
+
+@font-face {
+  font-family: "Gotham";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: local("Gotham Medium"), local("Gotham-Medium");
+}

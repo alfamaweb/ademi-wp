@@ -1,0 +1,350 @@
+{
+    "key": "group_ademi_opcoes",
+    "title": "ADEMI-SE — Identidade, cabeçalho e rodapé",
+    "fields": [
+        {
+            "key": "field_ademi_tab_marca",
+            "label": "Marca",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_ademi_ademi_logo_claro",
+            "label": "Logo — versão clara (sobre fundo escuro)",
+            "name": "ademi_logo_claro",
+            "type": "image",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "mime_types": ""
+        },
+        {
+            "key": "field_ademi_ademi_logo_escuro",
+            "label": "Logo — versão colorida (sobre fundo claro)",
+            "name": "ademi_logo_escuro",
+            "type": "image",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "mime_types": ""
+        },
+        {
+            "key": "field_ademi_tab_cabecalho",
+            "label": "Cabeçalho",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_ademi_ademi_cta",
+            "label": "Botão do cabeçalho",
+            "name": "ademi_cta",
+            "type": "link",
+            "instructions": "Ex.: Seja um Associado → #associe-se. No mobile aparece no banner.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array"
+        },
+        {
+            "key": "field_ademi_ademi_flut_associado",
+            "label": "Botão flutuante — associe-se",
+            "name": "ademi_flut_associado",
+            "type": "link",
+            "instructions": "O de WhatsApp usa o número da aba Contato; o de Instagram usa a rede cadastrada.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array"
+        },
+        {
+            "key": "field_ademi_tab_redes_ademi",
+            "label": "Redes (ícones)",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_ademi_ademi_redes",
+            "label": "Redes sociais",
+            "name": "ademi_redes",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "sub_fields": [
+                {
+                    "key": "field_ademi_ademi_redes_rede",
+                    "label": "Rede",
+                    "name": "rede",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "30",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "instagram": "Instagram",
+                        "email": "E-mail",
+                        "linkedin": "LinkedIn",
+                        "whatsapp": "WhatsApp",
+                        "youtube": "YouTube"
+                    },
+                    "return_format": "value",
+                    "ui": 0,
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "default_value": "instagram",
+                    "parent_repeater": "field_ademi_ademi_redes"
+                },
+                {
+                    "key": "field_ademi_ademi_redes_url",
+                    "label": "Link / e-mail / número",
+                    "name": "url",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "70",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_ademi_ademi_redes"
+                }
+            ],
+            "layout": "table",
+            "button_label": "Adicionar rede",
+            "min": 0,
+            "max": 0,
+            "collapsed": ""
+        },
+        {
+            "key": "field_ademi_tab_rodape_ademi",
+            "label": "Rodapé ADEMI",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_ademi_ademi_rod_contato_titulo",
+            "label": "Título — contato",
+            "name": "ademi_rod_contato_titulo",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_ademi_rod_email",
+            "label": "E-mail exibido",
+            "name": "ademi_rod_email",
+            "type": "email",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_ademi_rod_telefones",
+            "label": "Telefones",
+            "name": "ademi_rod_telefones",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "sub_fields": [
+                {
+                    "key": "field_ademi_ademi_rod_telefones_numero",
+                    "label": "Número",
+                    "name": "numero",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_ademi_ademi_rod_telefones"
+                }
+            ],
+            "layout": "table",
+            "button_label": "Adicionar telefone",
+            "min": 0,
+            "max": 0,
+            "collapsed": ""
+        },
+        {
+            "key": "field_ademi_ademi_rod_confira_titulo",
+            "label": "Título — coluna 'Confira'",
+            "name": "ademi_rod_confira_titulo",
+            "type": "text",
+            "instructions": "Links: Aparência → Menus → 'Menu do rodapé'.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_ademi_rod_acesso_titulo",
+            "label": "Título — coluna 'Acesse rápido'",
+            "name": "ademi_rod_acesso_titulo",
+            "type": "text",
+            "instructions": "Links: menu 'Rodapé — Acesse rápido'.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_ademi_rod_local_titulo",
+            "label": "Título — localização",
+            "name": "ademi_rod_local_titulo",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_ademi_rod_horario",
+            "label": "Horário de funcionamento",
+            "name": "ademi_rod_horario",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_ademi_rod_endereco",
+            "label": "Endereço",
+            "name": "ademi_rod_endereco",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_ademi_ademi_rod_copyright",
+            "label": "Texto de direitos",
+            "name": "ademi_rod_copyright",
+            "type": "text",
+            "instructions": "O ano é inserido automaticamente.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_ademi_rod_politica",
+            "label": "Texto do link da Política de Privacidade",
+            "name": "ademi_rod_politica",
+            "type": "text",
+            "instructions": "O link usa a página definida em Configurações → Privacidade.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "aw-opcoes"
+            }
+        ]
+    ],
+    "menu_order": 1,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1796044657
+}

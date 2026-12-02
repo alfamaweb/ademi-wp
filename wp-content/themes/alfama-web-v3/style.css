@@ -1,0 +1,267 @@
+/*
+Theme Name: ADEMI-SE (Alfama WEB v3)
+Theme URI: https://alfamaweb.com.br/
+Author: Alfama Web
+Author URI: https://alfamaweb.com.br/
+Description: Starter theme da Alfamaweb. Sucessor do "None Plate" / Alfama WEB v2, reescrito sem a herança do Twenty Sixteen e sem as dívidas técnicas que se replicavam por cópia entre projetos. Ver README.md e docs/.
+Version: 3.0.0
+Requires at least: 6.4
+Tested up to: 6.7
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: alfama-web
+Tags: custom-menu, featured-images, translation-ready
+*/
+
+/* Ordem de cascata declarada antes do Tailwind entrar (assets/css/tailwind.css
+   repete a mesma linha; ser idempotente remove a ambiguidade sobre qual
+   arquivo estabelece a ordem, já que este carrega primeiro). */
+@layer theme, base, components, utilities;
+
+/* ==========================================================================
+   Sumário
+   ==========================================================================
+   1. Tokens de design
+   2. Reset e base
+   3. Acessibilidade
+   4. Tipografia de conteúdo
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Tokens de design
+   --------------------------------------------------------------------------
+   Único lugar a editar para trocar a identidade do projeto. Os componentes em
+   assets/css/style.css consomem só estes tokens — nunca um hex literal.
+   ========================================================================== */
+:root {
+  /* Paleta ADEMI-SE — variáveis do Figma (UgpvCZkL8CVBEfOKTWfpMK) */
+  --ademi-azul: #15253d;          /* azul primário */
+  --ademi-azul-claro: #2e517a;    /* início do "degrade" */
+  --ademi-verde: #049639;         /* verde */
+  --ademi-amarelo: #e8b50a;       /* amarelo */
+  --ademi-texto: #464646;         /* texto detalhe */
+  --ademi-cinza: #c5c5c5;         /* bordas de input, texto secundário em fundo escuro */
+  --ademi-texto-claro: #dce6f2;   /* descrição dos cards de benefícios */
+  --ademi-degrade: linear-gradient(166.45deg, var(--ademi-azul-claro) 5.09%, var(--ademi-azul) 95.33%);
+  --ademi-sombra: 0 3px 16px rgb(43 11 116 / 10%);        /* token "sombra" */
+  --ademi-sombra-card: 0 8px 14px rgb(21 37 61 / 10%);    /* card do AdemiCast */
+  --ademi-vidro: rgb(255 255 255 / 5%);                    /* cards sobre o azul */
+  --ademi-vidro-borda: rgb(255 255 255 / 18%);
+  --ademi-rodape-legal: rgb(43 11 116 / 5%);
+  --ademi-brilho: rgb(232 181 5 / 10%);                    /* fundo amarelado desfocado */
+
+  /* Tokens do starter, apontados para a identidade ADEMI */
+  --aw-primaria: var(--ademi-azul);
+  --aw-primaria-clara: var(--ademi-azul-claro);
+  --aw-acento: var(--ademi-verde);
+  --aw-acento-escuro: var(--ademi-verde);
+
+  --aw-tinta: var(--ademi-azul);
+  --aw-tinta-suave: var(--ademi-texto);
+  --aw-tinta-fraca: var(--ademi-cinza);
+
+  --aw-fundo: #ffffff;
+  --aw-fundo-alt: #f4f5f7;
+  --aw-linha: var(--ademi-cinza);
+
+  --aw-sucesso: var(--ademi-verde);
+  --aw-atencao: #8d6216;
+  --aw-erro: #c0342c;
+
+  /* Tipografia — @font-face em assets/css/fonts.css */
+  --aw-fonte: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --aw-fonte-titulo: "Gotham", "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Espaço e forma */
+  --aw-raio: 18px;
+  --aw-raio-sm: 10px;
+  --aw-sombra: var(--ademi-sombra);
+  --aw-transicao: 180ms ease;
+
+  /* Header não é fixo no layout da ADEMI: âncoras sem deslocamento */
+  --aw-header-altura: 0px;
+}
+
+/* ==========================================================================
+   2. Reset e base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--aw-header-altura);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--aw-fundo);
+  color: var(--aw-tinta);
+  font-family: var(--aw-fonte);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: var(--aw-fonte-titulo);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+p, ul, ol, figure, blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+img, svg, video, iframe {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+/* ==========================================================================
+   3. Acessibilidade
+   ========================================================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.aw-skip-link {
+  position: absolute;
+  left: 8px;
+  top: -60px;
+  z-index: 999;
+  padding: 10px 16px;
+  background: var(--aw-primaria);
+  color: #fff;
+  border-radius: var(--aw-raio-sm);
+  transition: top var(--aw-transicao);
+}
+
+.aw-skip-link:focus {
+  top: 8px;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--aw-acento);
+  outline-offset: 2px;
+}
+
+/* Honeypot do dispatcher de formulários — invisível, mas não display:none,
+   para que bots que checam visibilidade ainda o preencham. */
+.aw-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   4. Tipografia de conteúdo (saída do editor)
+   ========================================================================== */
+.aw-prose > * + * {
+  margin-top: 1em;
+}
+
+.aw-prose h2 {
+  margin-top: 1.8em;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.aw-prose h3 {
+  margin-top: 1.5em;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.aw-prose ul,
+.aw-prose ol {
+  padding-left: 1.25em;
+  list-style: revert;
+}
+
+.aw-prose li + li {
+  margin-top: 0.4em;
+}
+
+.aw-prose a {
+  color: var(--aw-acento);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.aw-prose img {
+  border-radius: var(--aw-raio);
+}
+
+.aw-prose blockquote {
+  padding-left: 1em;
+  border-left: 3px solid var(--aw-acento);
+  color: var(--aw-tinta-suave);
+  font-style: italic;
+}
+
+.aw-prose-invertido,
+.aw-prose-invertido * {
+  color: #fff;
+}

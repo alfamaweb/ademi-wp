@@ -1,0 +1,1545 @@
+/*
+ * LP — Associe-se (template page-lp.php).
+ *
+ * Figma "ADEMI - SE": desktop 329:1437 (1600) e mobile 342:2089 (428).
+ * Desktop a partir de 1400px, mobile abaixo de 768px; a faixa intermediária
+ * é adaptação própria (sem frame de tablet no Figma).
+ * Só tokens var(--ademi-*) / var(--aw-*) — nenhum hex literal.
+ */
+
+.ademi-lp {
+  overflow-x: clip;
+}
+
+.ademi-secao {
+  position: relative;
+  padding-block: 80px;
+}
+
+@media (max-width: 767.98px) {
+  .ademi-secao {
+    padding-block: 60px;
+  }
+}
+
+/* Fundo amarelado desfocado (equipe, notícias) */
+.ademi-brilho {
+  isolation: isolate;
+}
+
+.ademi-brilho::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ademi-brilho);
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+/* Carrosséis: cards acompanham o conteúdo e o mais alto define a linha
+   (align-items: stretch no wrapper; o Swiper fixa height: 100% no slide). */
+.ademi-lp .swiper-wrapper {
+  align-items: stretch;
+}
+
+.ademi-lp .swiper-slide {
+  height: auto;
+}
+
+.ademi-cabecalho--linha {
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+/* ==========================================================================
+   Banner
+   ========================================================================== */
+.ademi-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 670px;
+  background: var(--ademi-azul);
+  color: #fff;
+}
+
+.ademi-hero__bg {
+  position: absolute;
+  inset: 0 0 10px;
+  width: 100%;
+  height: calc(100% - 10px);
+  object-fit: cover;
+}
+
+.ademi-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 10px;
+  background: rgb(0 0 0 / 50%);
+}
+
+.ademi-hero__conteudo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 85px;
+  padding: 96px 24px 0;
+  text-align: center;
+}
+
+.ademi-hero__titulo {
+  display: flex;
+  flex-direction: column;
+  max-width: 870px;
+  font-family: var(--aw-fonte);
+  font-weight: 500;
+  line-height: 68px;
+}
+
+.ademi-hero__linha1 {
+  font-size: 60px;
+}
+
+.ademi-hero__linha2 {
+  font-size: 48px;
+}
+
+.ademi-hero__cta {
+  display: none;
+}
+
+.ademi-hero__seta {
+  position: absolute;
+  bottom: 54px;
+  left: 50%;
+  z-index: 1;
+  width: 27.2px;
+  height: 27.2px;
+  color: #fff;
+  transform: translateX(-50%) rotate(180deg);
+}
+
+.ademi-hero__seta svg {
+  width: 100%;
+  height: 100%;
+  animation: ademi-seta 1.2s ease-in-out infinite alternate;
+}
+
+/* Protótipo (componente "seta" 7:2300): a seta desliza 8px em loop entre as
+   variantes Padrão → 2 → 3. O botão está girado 180°, então sobe no SVG =
+   desce na tela. */
+@keyframes ademi-seta {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8px); }
+}
+
+.ademi-hero .ademi-faixa {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 767.98px) {
+  .ademi-hero {
+    min-height: 606px;
+  }
+
+  .ademi-hero__bg,
+  .ademi-hero::after {
+    inset: 0 0 6px;
+    height: calc(100% - 6px);
+  }
+
+  .ademi-hero__conteudo {
+    padding-top: 80px;
+  }
+
+  .ademi-hero__titulo {
+    display: block;
+    max-width: 334px;
+    font-size: 24px;
+    line-height: 40px;
+  }
+
+  .ademi-hero__titulo span {
+    font-size: inherit;
+  }
+
+  .ademi-hero__linha2::before {
+    content: " ";
+  }
+
+  .ademi-hero__cta {
+    display: inline-flex;
+  }
+
+  .ademi-hero .ademi-faixa {
+    height: 6px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .ademi-hero__linha1 { font-size: 48px; }
+  .ademi-hero__linha2 { font-size: 36px; }
+}
+
+/* ==========================================================================
+   A história da ADEMI-SE
+   ========================================================================== */
+.ademi-qs {
+  padding-top: 70px;
+}
+
+.ademi-qs__grade {
+  display: grid;
+  grid-template-areas:
+    "cabecalho"
+    "midia"
+    "corpo";
+  gap: 24px;
+}
+
+.ademi-qs__cabecalho { grid-area: cabecalho; }
+.ademi-qs__midia { grid-area: midia; }
+.ademi-qs__corpo { grid-area: corpo; }
+
+.ademi-qs__midia img {
+  width: 100%;
+  aspect-ratio: 757 / 513;
+  border-radius: 50px 50px 0 0;
+  object-fit: cover;
+}
+
+.ademi-qs__midia .ademi-faixa {
+  height: 13px;
+}
+
+.ademi-qs__corpo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.ademi-prosa {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ademi-texto);
+}
+
+.ademi-prosa > * + * {
+  margin-top: 30px;
+}
+
+.ademi-prosa a {
+  color: var(--ademi-verde);
+  text-decoration: underline;
+}
+
+.ademi-numeros {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.ademi-numeros li {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ademi-numeros__valor {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--aw-fonte-titulo);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ademi-verde);
+}
+
+.ademi-numeros__valor .ademi-icone {
+  font-size: 32px;
+  color: var(--ademi-amarelo);
+}
+
+.ademi-numeros__rotulo {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ademi-texto);
+}
+
+@media (max-width: 767.98px) {
+  .ademi-qs .ademi-qs__midia .ademi-faixa {
+    height: 6px;
+  }
+
+  .ademi-numeros__valor {
+    font-size: 20px;
+    gap: 10px;
+  }
+
+  .ademi-numeros__valor .ademi-icone {
+    font-size: 36px;
+  }
+
+  .ademi-numeros li {
+    gap: 16px;
+  }
+
+  .ademi-qs .ademi-btn--contorno {
+    min-width: 254px;
+  }
+}
+
+@media (min-width: 992px) {
+  .ademi-qs__grade {
+    grid-template-columns: minmax(0, 533fr) minmax(0, 757fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "cabecalho midia"
+      "corpo     midia";
+    column-gap: 30px;
+    row-gap: 30px;
+    align-items: stretch;
+  }
+
+  /* A imagem acompanha a altura da coluna de texto (sem proporção fixa).
+     Fica fora do fluxo para não impor a própria altura intrínseca ao grid. */
+  .ademi-qs__midia {
+    position: relative;
+    height: 100%;
+  }
+
+  .ademi-qs__midia img {
+    position: absolute;
+    inset: 0 0 13px;
+    height: calc(100% - 13px);
+    aspect-ratio: auto;
+  }
+
+  .ademi-qs__midia .ademi-faixa {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
+
+  .ademi-qs__grade--sem-imagem {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "cabecalho" "corpo";
+  }
+
+  .ademi-numeros {
+    grid-template-columns: 308px auto;
+    gap: 0;
+  }
+}
+
+/* ==========================================================================
+   Por que fazer parte?
+   ========================================================================== */
+.ademi-ben {
+  background: var(--ademi-azul);
+  color: #fff;
+}
+
+.ademi-ben .ademi-cabecalho {
+  margin-bottom: 40px;
+}
+
+.ademi-titulo--ben {
+  font-family: var(--aw-fonte);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.ademi-ben__card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: var(--ademi-vidro);
+  border: 1px solid var(--ademi-vidro-borda);
+  border-radius: 18px;
+}
+
+.ademi-ben__icone {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 7%);
+  font-size: 28px;
+  color: var(--ademi-amarelo);
+}
+
+.ademi-ben__titulo {
+  font-family: var(--aw-fonte);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #fff;
+}
+
+.ademi-ben__desc {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ademi-texto-claro);
+}
+
+.ademi-setas--abaixo {
+  margin-top: 24px;
+}
+
+@media (min-width: 1200px) {
+  .ademi-ben .ademi-setas--abaixo {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ademi-ben .ademi-cabecalho {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .ademi-titulo--ben {
+    font-size: 24px;
+  }
+}
+
+/* ==========================================================================
+   AdemiCast
+   ========================================================================== */
+.ademi-cast {
+  padding-bottom: 0;
+}
+
+.ademi-titulo--cast {
+  font-family: var(--aw-fonte);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.ademi-cast .ademi-cabecalho {
+  margin-bottom: 32px;
+}
+
+.ademi-cast__card {
+  position: relative;
+  display: block;
+  height: 440px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--ademi-azul);
+  box-shadow: var(--ademi-sombra-card);
+  color: #fff;
+}
+
+.ademi-cast__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms ease;
+}
+
+.ademi-cast__card:hover .ademi-cast__img {
+  transform: scale(1.03);
+}
+
+.ademi-cast__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(7 21 35 / 8%), rgb(7 21 35 / 40%) 71.364%, rgb(7 21 35 / 70%));
+}
+
+.ademi-cast__selo {
+  position: absolute;
+  top: 26px;
+  left: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 37px;
+  padding-inline: 18px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ademi-azul);
+}
+
+.ademi-cast__selo::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ademi-verde);
+}
+
+.ademi-cast__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 100px;
+  background: #fff;
+  font-size: 32px;
+  color: var(--ademi-verde);
+  transform: translate(-50%, -50%);
+  transition: transform var(--aw-transicao);
+}
+
+.ademi-cast__card:hover .ademi-cast__play {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.ademi-cast__titulo {
+  position: absolute;
+  right: 32px;
+  bottom: 26px;
+  left: 32px;
+  font-family: var(--aw-fonte-titulo);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+@media (max-width: 767.98px) {
+  .ademi-titulo--cast {
+    font-size: 24px;
+  }
+
+  .ademi-cast__card {
+    height: 320px;
+  }
+
+  .ademi-cast__selo {
+    top: 24px;
+    left: 24px;
+    height: 29px;
+    padding-inline: 12px;
+    font-size: 12px;
+  }
+
+  .ademi-cast__play {
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+  }
+
+  .ademi-cast__titulo {
+    right: 24px;
+    bottom: 24px;
+    left: 24px;
+    font-size: 18px;
+  }
+}
+
+/* Modal de vídeo */
+.ademi-video {
+  margin: auto; /* o reset do Tailwind zera a margem que centraliza o <dialog> */
+  width: min(1100px, 92vw);
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.ademi-video::backdrop {
+  background: rgb(7 21 35 / 85%);
+}
+
+.ademi-video__frame {
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.ademi-video__frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.ademi-video__fechar {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  color: #fff;
+}
+
+/* ==========================================================================
+   Equipe
+   ========================================================================== */
+.ademi-eq__controles {
+  display: flex;
+  align-items: center;
+  gap: 59px;
+  padding-top: 6px;
+}
+
+.ademi-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ademi-select select,
+.ademi-select--estatico {
+  height: 40px;
+  padding: 0 40px 0 16px;
+  border: 1px solid var(--ademi-azul);
+  border-radius: 40px;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ademi-azul);
+  appearance: none;
+  cursor: pointer;
+}
+
+.ademi-select--estatico {
+  display: inline-flex;
+  align-items: center;
+  padding-right: 16px;
+  cursor: default;
+}
+
+.ademi-select .ademi-icone {
+  position: absolute;
+  right: 16px;
+  font-size: 16px;
+  color: var(--ademi-verde);
+  pointer-events: none;
+}
+
+.ademi-pessoa {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ademi-pessoa__foto {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ademi-pessoa__nome {
+  font-family: var(--aw-fonte-titulo);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ademi-azul);
+}
+
+.ademi-pessoa__cargo {
+  font-family: var(--aw-fonte-titulo);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--ademi-azul);
+}
+
+.ademi-pessoa__empresa {
+  margin-top: 16px;
+  font-family: var(--aw-fonte-titulo);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ademi-texto);
+}
+
+.ademi-dots {
+  display: flex;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.ademi-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--ademi-cinza);
+  opacity: 0.6;
+  cursor: pointer;
+  transition: background var(--aw-transicao), opacity var(--aw-transicao);
+}
+
+.ademi-dot.is-ativo {
+  background: var(--ademi-azul);
+  opacity: 1;
+}
+
+.ademi-dots.swiper-pagination-lock {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .ademi-eq .ademi-cabecalho--linha {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .ademi-eq__controles {
+    padding-top: 0;
+  }
+
+  .ademi-pessoa__foto {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 16px;
+  }
+
+  .ademi-pessoa__empresa {
+    margin-top: 8px;
+  }
+
+  .ademi-dots {
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .ademi-dot {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+/* ==========================================================================
+   Ex-presidentes / linha do tempo
+   ========================================================================== */
+.ademi-ex__wrap {
+  position: relative;
+  container-type: inline-size;
+}
+
+.ademi-ex__item {
+  display: flex;
+  flex-direction: column;
+}
+
+.ademi-ex__midia img {
+  width: 100%;
+  aspect-ratio: 328 / 231;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+.ademi-ex__marco {
+  display: none;
+}
+
+.ademi-ex__texto {
+  margin-top: 109px; /* espaço do seletor de anos (mobile) */
+}
+
+.ademi-ex__periodo {
+  font-family: var(--aw-fonte-titulo);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ademi-azul);
+}
+
+.ademi-ex__desc {
+  margin-top: 22px;
+  font-family: var(--aw-fonte-titulo);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ademi-texto);
+}
+
+.ademi-ex__desc strong {
+  font-weight: 500;
+}
+
+/* Seletor de anos (mobile) — sobreposto entre a foto e o texto */
+.ademi-ex__anos {
+  position: absolute;
+  top: calc(100cqw * 231 / 328 + 24px);
+  left: 0;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  height: 61px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ademi-ex__ano {
+  display: flex;
+  flex: 1 0 20%;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-block: 8px;
+  font-family: var(--aw-fonte-titulo);
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ademi-cinza);
+}
+
+.ademi-ex__ano-marco {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 15px;
+  background: linear-gradient(var(--ademi-cinza), var(--ademi-cinza)) center / 100% 3px no-repeat;
+}
+
+.ademi-ex__ano-marco::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--ademi-cinza);
+  box-shadow: 0 0 0 8px var(--aw-fundo);
+  transform: translateX(-50%);
+}
+
+.ademi-ex__ano.is-ativo {
+  font-weight: 500;
+  color: var(--ademi-azul);
+}
+
+.ademi-ex__ano.is-ativo .ademi-ex__ano-marco::after {
+  background: var(--ademi-verde);
+}
+
+@media (min-width: 768px) {
+  .ademi-ex__anos {
+    display: none;
+  }
+
+  .ademi-ex__item {
+    gap: 32px;
+  }
+
+  .ademi-ex__item--invertido {
+    flex-direction: column-reverse;
+  }
+
+  .ademi-ex__midia {
+    height: 180px;
+  }
+
+  .ademi-ex__midia img {
+    width: 196px;
+    max-width: 100%;
+    height: 180px;
+    aspect-ratio: auto;
+    border-radius: 10px;
+  }
+
+  .ademi-ex__marco {
+    display: block;
+    height: 15px;
+    background:
+      radial-gradient(circle at 7.5px 7.5px, var(--marco) 7.5px, transparent 8px) no-repeat,
+      linear-gradient(var(--ademi-cinza), var(--ademi-cinza)) 23px 7px / calc(100% - 23px) 1px no-repeat;
+  }
+
+  .ademi-ex__marco--verde { --marco: var(--ademi-verde); }
+  .ademi-ex__marco--amarelo { --marco: var(--ademi-amarelo); }
+
+  .ademi-ex__texto {
+    min-height: 180px; /* mantém o alinhamento da linha do tempo; cresce com o texto */
+    margin-top: 0;
+  }
+
+  .ademi-ex__periodo {
+    font-size: 24px;
+  }
+
+  .ademi-ex__periodo .ademi-so-mobile {
+    display: none;
+  }
+
+  .ademi-ex__desc {
+    margin-top: 10px;
+  }
+}
+
+/* ==========================================================================
+   Notícias
+   ========================================================================== */
+.ademi-not__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 8px;
+  font-family: var(--aw-fonte-titulo);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ademi-azul);
+}
+
+.ademi-not__traco {
+  width: 40px;
+  height: 3px;
+  background: var(--ademi-verde);
+}
+
+.ademi-not__traco--amarelo {
+  background: var(--ademi-amarelo);
+}
+
+.ademi-noticia {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  min-height: 465px; /* área mínima da foto (Figma 420×465) */
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--ademi-azul);
+  color: #fff;
+}
+
+.ademi-noticia__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms ease;
+}
+
+.ademi-noticia:hover .ademi-noticia__img {
+  transform: scale(1.04);
+}
+
+.ademi-noticia__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(21 37 61 / 40%), var(--ademi-azul));
+}
+
+.ademi-noticia__titulo {
+  position: relative;
+  margin: 0 20px 24px;
+  font-family: var(--aw-fonte-titulo);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* O link do título cobre o card inteiro */
+.ademi-noticia__link::after {
+  content: "";
+  position: absolute;
+  inset: -1000px;
+}
+
+.ademi-noticia {
+  isolation: isolate;
+}
+
+.ademi-noticia__cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 68px;
+  padding-inline: 27px;
+  border-top: 1px solid var(--ademi-vidro-borda);
+  font-family: var(--aw-fonte-titulo);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.ademi-noticia__cta .ademi-icone {
+  font-size: 24px;
+  color: var(--ademi-verde);
+}
+
+.ademi-noticia__link:focus-visible {
+  outline: none;
+}
+
+.ademi-noticia:has(.ademi-noticia__link:focus-visible) {
+  outline: 2px solid var(--ademi-amarelo);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767.98px) {
+  .ademi-not__eyebrow {
+    font-size: 20px;
+  }
+
+  .ademi-noticia {
+    min-height: 432px;
+  }
+
+  .ademi-noticia__titulo {
+    margin-inline: 15px;
+    font-size: 14px;
+  }
+
+  .ademi-noticia__cta {
+    padding-inline: 15px;
+    font-size: 12px;
+  }
+}
+
+/* ==========================================================================
+   Associados
+   ========================================================================== */
+.ademi-ass {
+  background: var(--ademi-azul);
+  color: #fff;
+}
+
+.ademi-ass .ademi-titulo {
+  color: #fff;
+}
+
+.ademi-assoc {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 16px 17px;
+  background: var(--ademi-vidro);
+  border: 1px solid var(--ademi-vidro-borda);
+  border-radius: 20px;
+}
+
+.ademi-assoc__topo {
+  display: flex;
+  gap: 16px;
+}
+
+.ademi-assoc__logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 120px;
+  height: 100px;
+  border-radius: 15px;
+  background: var(--ademi-azul);
+}
+
+.ademi-assoc__logo img {
+  width: 67px;
+  height: 67px;
+  object-fit: contain;
+}
+
+.ademi-assoc__nome {
+  margin-top: 19px;
+  font-family: var(--aw-fonte);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #fff;
+}
+
+.ademi-assoc__contatos {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ademi-cinza);
+}
+
+.ademi-assoc__contatos .ademi-icone {
+  font-size: 21px;
+}
+
+.ademi-assoc__contatos:hover {
+  color: #fff;
+}
+
+.ademi-assoc__endereco {
+  margin-top: 24px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ademi-cinza);
+}
+
+.ademi-assoc__canais {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  margin-top: auto;
+  padding-inline: 4px;
+}
+
+.ademi-assoc__canais li {
+  display: flex;
+  justify-content: center;
+}
+
+.ademi-assoc__canais li + li {
+  border-left: 1px solid var(--ademi-vidro-borda);
+}
+
+.ademi-assoc__canais a {
+  display: grid;
+  place-items: center;
+  height: 30px;
+  font-size: 25.5px;
+  color: #fff;
+  transition: color var(--aw-transicao);
+}
+
+.ademi-assoc__canais a:hover {
+  color: var(--ademi-amarelo);
+}
+
+/* ==========================================================================
+   Formulário — Associe-se
+   ========================================================================== */
+.ademi-form {
+  padding-block: 81px 80px;
+  background: var(--ademi-degrade);
+  color: #fff;
+}
+
+.ademi-form .ademi-titulo {
+  color: #fff;
+}
+
+.ademi-form__texto {
+  margin-top: 24px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.ademi-form__campos {
+  display: grid;
+  gap: 20px 30px;
+  margin-top: 37px;
+}
+
+.ademi-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ademi-campo label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.ademi-campo input {
+  width: 100%;
+  height: 40px;
+  padding: 0 22px;
+  border: 1px solid var(--ademi-cinza);
+  border-radius: 40px;
+  background: transparent;
+  font-size: 14px;
+  color: #fff;
+}
+
+.ademi-campo ::placeholder {
+  color: var(--ademi-cinza);
+  opacity: 1;
+}
+
+.ademi-campo input:focus {
+  border-color: #fff;
+  outline: none;
+}
+
+.ademi-form__linha {
+  display: flex;
+  align-items: flex-end;
+  gap: 30px;
+}
+
+.ademi-campo--mensagem {
+  flex: 1;
+}
+
+.ademi-form__status {
+  grid-column: 1 / -1;
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .ademi-form__campos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ademi-form__linha,
+  .ademi-form__status {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ademi-form {
+    padding-block: 60px;
+  }
+
+  .ademi-form .ademi-titulo {
+    font-size: 32px;
+  }
+
+  .ademi-form__campos {
+    gap: 20px;
+    margin-top: 29px;
+  }
+
+  .ademi-campo {
+    gap: 16px;
+  }
+
+  .ademi-campo input {
+    height: 56px;
+    padding-inline: 19px;
+    border-radius: 10px;
+  }
+
+  .ademi-form__linha {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .ademi-form__enviar {
+    width: 100%;
+  }
+}
+
+/* Atributo hidden vence display dos componentes (setas, painéis). */
+.ademi-lp [hidden],
+.ademi-seta[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Animações de entrada (protótipo Figma "LP - Animada" 320:4315)
+   --------------------------------------------------------------------------
+   Cada componente do protótipo tem um estado Default (opacity 0, conteúdo
+   ~40–48px abaixo) e um Variant2 (posição final). Aqui: o elemento entra com
+   fade + subida ao chegar na tela (IntersectionObserver em lp.js), uma vez só.
+   A classe .ademi-anima-on é posta no <html> por um script inline no <head>
+   (inc/ademi.php), então não há "piscada" antes do JS do rodapé, e ela é
+   removida se o lp.js não carregar — o conteúdo nunca fica escondido.
+   ========================================================================== */
+.ademi-anima-on :is(
+  .ademi-qs__cabecalho, .ademi-qs__midia, .ademi-qs__corpo,
+  .ademi-ben .ademi-cabecalho, .ademi-ben__card,
+  .ademi-cast .ademi-cabecalho, .ademi-cast__card,
+  .ademi-eq .ademi-cabecalho, .ademi-pessoa, .ademi-eq .ademi-dots,
+  .ademi-ex .ademi-cabecalho, .ademi-ex__item, .ademi-ex__anos,
+  .ademi-not .ademi-cabecalho, .ademi-noticia,
+  .ademi-ass .ademi-cabecalho, .ademi-assoc,
+  .ademi-form .ademi-cabecalho, .ademi-form__texto, .ademi-form__campos
+) {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 700ms ease-out,
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--ademi-i, 0) * 90ms);
+}
+
+/* Seções com fundo próprio: no protótipo o bloco inteiro surge (opacity). */
+.ademi-anima-on :is(.ademi-ben, .ademi-ass, .ademi-form) {
+  opacity: 0;
+  transition: opacity 600ms ease-out;
+}
+
+.ademi-anima-on .is-visivel.is-visivel {
+  opacity: 1;
+  transform: none;
+}
+
+/* O seletor de anos (mobile) não se desloca: só aparece. */
+.ademi-anima-on .ademi-ex .ademi-ex__anos {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ademi-anima-on :is(.ademi-secao, .ademi-secao *) {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Hover do card de notícia (Figma "card notícia" Variant2): ícone fica amarelo. */
+.ademi-noticia__cta .ademi-icone {
+  transition: color var(--aw-transicao);
+}
+
+.ademi-noticia:hover .ademi-noticia__cta .ademi-icone,
+.ademi-noticia:focus-within .ademi-noticia__cta .ademi-icone {
+  color: var(--ademi-amarelo);
+}
+
+/* ==========================================================================
+   Modal de notícia (Figma "Pop-up Notícia" 434:4337 — 1320×470)
+   Desktop fiel ao Figma a partir de 992px; abaixo disso, empilhado
+   (adaptação própria — não há frame mobile do pop-up).
+   ========================================================================== */
+.ademi-modal-noticia {
+  margin: auto; /* o reset do Tailwind zera a margem que centraliza o <dialog> */
+  width: min(1320px, calc(100% - 48px));
+  max-width: none;
+  max-height: calc(100dvh - 48px);
+  padding: 47px 49px 46px 39px;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--ademi-texto);
+  overflow: hidden;
+}
+
+.ademi-modal-noticia::backdrop {
+  background: rgb(21 37 61 / 70%);
+}
+
+.ademi-modal-noticia[open] {
+  animation: ademi-modal-entra 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ademi-modal-noticia[open]::backdrop {
+  animation: ademi-fade 300ms ease-out;
+}
+
+.ademi-modal-noticia.is-saindo {
+  animation: ademi-modal-sai 200ms ease-in forwards;
+}
+
+.ademi-modal-noticia.is-saindo::backdrop {
+  animation: ademi-fade 200ms ease-in reverse forwards;
+}
+
+@keyframes ademi-modal-entra {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ademi-modal-sai {
+  to { opacity: 0; transform: translateY(16px) scale(0.98); }
+}
+
+@keyframes ademi-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+body:has(.ademi-modal-noticia[open]) {
+  overflow: hidden;
+}
+
+.ademi-modal-noticia__fechar {
+  position: absolute;
+  top: 35px;
+  right: 38px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  font-size: 24px;
+  color: var(--ademi-cinza);
+  transition: color var(--aw-transicao);
+}
+
+.ademi-modal-noticia__fechar:hover {
+  color: var(--ademi-azul);
+}
+
+.ademi-modal-noticia__grade {
+  display: grid;
+  grid-template-columns: 492px minmax(0, 1fr);
+  gap: 32px;
+}
+
+.ademi-modal-noticia__midia {
+  position: relative;
+  height: 377px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--ademi-azul);
+}
+
+.ademi-modal-noticia__midia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ademi-modal-noticia__compartilhe {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding-inline: 12px;
+  border-radius: 0 20px 0 0;
+  background: #fff;
+}
+
+.ademi-modal-noticia__compartilhe li + li {
+  margin-left: 19px;
+  padding-left: 19px;
+  border-left: 1px solid var(--ademi-cinza);
+}
+
+.ademi-modal-noticia__compartilhe :is(a, button) {
+  display: grid;
+  place-items: center;
+  height: 30px;
+  font-size: 24px;
+  color: var(--ademi-verde);
+  transition: color var(--aw-transicao);
+}
+
+.ademi-modal-noticia__compartilhe :is(a, button):hover {
+  color: var(--ademi-amarelo);
+}
+
+/* Coluna de texto com rolagem própria e barra fina azul (Figma: trilho à direita) */
+.ademi-modal-noticia__texto {
+  max-height: 377px;
+  padding-right: 55px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Chrome/Edge/Safari: barra customizada de 3px, trilho começando abaixo do X.
+   (scrollbar-width/scrollbar-color ficam só para o Firefox: no Chrome 121+
+   eles anulam os pseudo-elementos ::-webkit-scrollbar e voltam as setas.) */
+.ademi-modal-noticia__texto::-webkit-scrollbar-button {
+  display: none;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .ademi-modal-noticia__texto {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ademi-azul) var(--ademi-cinza);
+  }
+
+  /* Sem margem de trilho no Firefox: o X sobe para não cobrir a barra. */
+  .ademi-modal-noticia__fechar {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+.ademi-modal-noticia__texto::-webkit-scrollbar {
+  width: 3px;
+}
+
+.ademi-modal-noticia__texto::-webkit-scrollbar-track {
+  margin-top: 49px; /* trilho começa abaixo do botão fechar (Figma: y 96) */
+  background: var(--ademi-cinza);
+  border-radius: 5px;
+}
+
+.ademi-modal-noticia__texto::-webkit-scrollbar-thumb {
+  background: var(--ademi-azul);
+  border-radius: 5px;
+}
+
+.ademi-modal-noticia__titulo {
+  font-family: var(--aw-fonte-titulo);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ademi-azul);
+}
+
+.ademi-modal-noticia .ademi-regra {
+  margin-top: 24px;
+}
+
+.ademi-modal-noticia__corpo {
+  margin-top: 24px;
+}
+
+.ademi-modal-noticia__corpo img {
+  height: auto;
+  border-radius: 10px;
+}
+
+.ademi-modal-noticia__aviso {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  padding: 8px 16px;
+  border-radius: 40px;
+  background: var(--ademi-azul);
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 991.98px) {
+  .ademi-modal-noticia {
+    padding: 56px 24px 24px;
+    overflow-y: auto;
+  }
+
+  .ademi-modal-noticia__fechar {
+    top: 18px;
+    right: 18px;
+  }
+
+  .ademi-modal-noticia__grade {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .ademi-modal-noticia__midia {
+    height: auto;
+    aspect-ratio: 492 / 377;
+  }
+
+  .ademi-modal-noticia__texto {
+    max-height: none;
+    padding-right: 0;
+    overflow: visible;
+  }
+
+  .ademi-modal-noticia__titulo {
+    font-size: 20px;
+  }
+}

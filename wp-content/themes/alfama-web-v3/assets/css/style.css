@@ -1,0 +1,1300 @@
+/*
+ * Componentes autorais globais.
+ *
+ * Carrega depois de style.css (tokens/reset) e de tailwind.css (utilitários),
+ * por dependência declarada em inc/assets.php — nunca por prioridade de hook.
+ *
+ * Regra do projeto: aqui só se usa var(--aw-*). Nenhum hex literal, para que
+ * trocar a identidade do cliente seja editar a seção 1 do style.css da raiz.
+ */
+
+/* ==========================================================================
+   Header e navegação
+   ========================================================================== */
+.site-header {
+  position: relative;
+  z-index: 50;
+  background: var(--aw-fundo);
+  border-bottom: 1px solid var(--aw-linha);
+}
+
+.nav-menu a {
+  font-weight: 500;
+  transition: color var(--aw-transicao);
+}
+
+.nav-menu a:hover,
+.nav-menu .current-menu-item > a {
+  color: var(--aw-acento);
+}
+
+.menu-mobile {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow-y: auto;
+  background: var(--aw-fundo);
+}
+
+.menu-mobile[hidden] {
+  display: none !important;
+}
+
+body.aw-menu-aberto {
+  overflow: hidden;
+}
+
+.nav-menu-mobile a {
+  display: block;
+  padding-block: 0.35em;
+  font-weight: 500;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--aw-linha);
+  border-radius: 999px;
+  transition: border-color var(--aw-transicao), background var(--aw-transicao);
+}
+
+.social-links a:hover {
+  background: var(--aw-fundo-alt);
+  border-color: var(--aw-tinta-fraca);
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero-interna {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 280px;
+  overflow: hidden;
+  background: var(--aw-primaria);
+}
+
+@media (min-width: 992px) {
+  .hero-interna {
+    min-height: 460px;
+  }
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-media img,
+.hero-media .aw-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(31 41 51 / 82%), rgb(31 41 51 / 25%));
+}
+
+.hero-conteudo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-block: 2.5rem;
+  color: #fff;
+}
+
+.hero-eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.hero-titulo {
+  margin-top: 0.35em;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 700;
+}
+
+.hero-texto {
+  margin-top: 1rem;
+  max-width: 52ch;
+  opacity: 0.9;
+}
+
+.hero-img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .hero-img {
+    aspect-ratio: 21 / 9;
+  }
+}
+
+.hero-home .swiper-slide {
+  position: relative;
+}
+
+.hero-home .hero-content {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding-block: 2.5rem;
+  color: #fff;
+  background: linear-gradient(to top, rgb(31 41 51 / 85%), transparent);
+}
+
+/* ==========================================================================
+   Botões
+   ========================================================================== */
+.btn,
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--aw-raio-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition: background var(--aw-transicao), color var(--aw-transicao), border-color var(--aw-transicao);
+}
+
+.btn {
+  background: var(--aw-acento);
+  color: #fff;
+  border: 1px solid var(--aw-acento);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--aw-acento-escuro);
+  border-color: var(--aw-acento-escuro);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn--claro {
+  background: var(--aw-fundo);
+  color: var(--aw-primaria);
+  border-color: var(--aw-fundo);
+}
+
+.btn--claro:hover:not(:disabled) {
+  background: var(--aw-fundo-alt);
+  border-color: var(--aw-fundo-alt);
+}
+
+.btn-outline {
+  border: 1px solid var(--aw-linha);
+  color: var(--aw-tinta);
+}
+
+.btn-outline:hover {
+  border-color: var(--aw-tinta);
+}
+
+.btn-texto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--aw-acento);
+  font-weight: 600;
+}
+
+.btn-texto:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   Cards
+   ========================================================================== */
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--aw-fundo);
+  border: 1px solid var(--aw-linha);
+  border-radius: var(--aw-raio);
+  transition: box-shadow var(--aw-transicao), transform var(--aw-transicao);
+}
+
+.card:hover {
+  box-shadow: var(--aw-sombra);
+}
+
+.card-thumb {
+  display: block;
+  aspect-ratio: 3 / 2;
+  background: var(--aw-fundo-alt);
+}
+
+.card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.25rem;
+}
+
+.card-titulo {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.card-titulo a:hover {
+  color: var(--aw-acento);
+}
+
+.card-local,
+.card-resumo {
+  color: var(--aw-tinta-suave);
+  font-size: 0.9375rem;
+}
+
+.card-resumo {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.card-difs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.card-difs li {
+  padding: 0.15rem 0.5rem;
+  background: var(--aw-fundo-alt);
+  border-radius: var(--aw-raio-sm);
+  font-size: 0.8125rem;
+  color: var(--aw-tinta-suave);
+}
+
+.card-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--aw-linha);
+}
+
+.card-preco span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--aw-tinta-fraca);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.card-preco strong {
+  font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   Selos, meta e utilitários de conteúdo
+   ========================================================================== */
+.aw-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--aw-raio-sm);
+  background: var(--aw-fundo-alt);
+  color: var(--aw-tinta-suave);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.aw-badge--esgotado {
+  background: var(--aw-acento);
+  color: #fff;
+}
+
+.aw-meta {
+  color: var(--aw-tinta-fraca);
+  font-size: 0.875rem;
+}
+
+.aw-meta > * + * {
+  margin-left: 0.4rem;
+}
+
+.aw-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--aw-tinta-fraca);
+}
+
+.aw-breadcrumb a:hover {
+  color: var(--aw-acento);
+}
+
+.aw-breadcrumb--claro,
+.aw-breadcrumb--claro a {
+  color: rgb(255 255 255 / 80%);
+}
+
+.aw-vazio {
+  grid-column: 1 / -1;
+  padding: 2rem 0;
+  color: var(--aw-tinta-suave);
+  text-align: center;
+}
+
+.aw-placeholder {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: repeating-linear-gradient(45deg, var(--aw-fundo-alt), var(--aw-fundo-alt) 10px, var(--aw-fundo) 10px, var(--aw-fundo) 20px);
+  color: var(--aw-tinta-fraca);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Filtro, skeleton e paginação
+   ========================================================================== */
+.aw-filtro {
+  padding: 1.25rem;
+  background: var(--aw-fundo-alt);
+  border-radius: var(--aw-raio);
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--aw-tinta-suave);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  background: var(--aw-fundo);
+  border: 1px solid var(--aw-linha);
+  border-radius: var(--aw-raio-sm);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--aw-tinta-fraca);
+}
+
+.form-group select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.aw-skeleton {
+  height: 320px;
+  border-radius: var(--aw-raio);
+  background: linear-gradient(90deg, var(--aw-fundo-alt) 25%, var(--aw-linha) 37%, var(--aw-fundo-alt) 63%);
+  background-size: 400% 100%;
+  animation: aw-shimmer 1.3s ease-in-out infinite;
+}
+
+@keyframes aw-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+.aw-paginacao {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.aw-pg {
+  min-width: 40px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--aw-linha);
+  border-radius: var(--aw-raio-sm);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  transition: border-color var(--aw-transicao), background var(--aw-transicao);
+}
+
+.aw-pg:hover:not(:disabled) {
+  border-color: var(--aw-tinta);
+}
+
+.aw-pg:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.aw-pg.is-ativa {
+  background: var(--aw-primaria);
+  border-color: var(--aw-primaria);
+  color: #fff;
+}
+
+.aw-pg-elipse {
+  padding-inline: 0.25rem;
+  color: var(--aw-tinta-fraca);
+}
+
+/* ==========================================================================
+   Formulário
+   ========================================================================== */
+.aw-form {
+  padding: 1.5rem;
+  background: var(--aw-fundo);
+  border: 1px solid var(--aw-linha);
+  border-radius: var(--aw-raio);
+}
+
+.aw-form-titulo {
+  margin-bottom: 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.aw-form-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .aw-form:not(.aw-form--compacto) .aw-form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form-group--full {
+  grid-column: 1 / -1;
+}
+
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.form-check input {
+  width: auto;
+  margin-top: 0.3rem;
+}
+
+.form-check label {
+  margin: 0;
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: var(--aw-tinta-suave);
+}
+
+.form-check a {
+  color: var(--aw-acento);
+  text-decoration: underline;
+}
+
+.aw-form-status {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--aw-raio-sm);
+  font-size: 0.9375rem;
+}
+
+.aw-form-status.is-success {
+  background: color-mix(in srgb, var(--aw-sucesso) 12%, transparent);
+  color: var(--aw-sucesso);
+}
+
+.aw-form-status.is-error {
+  background: color-mix(in srgb, var(--aw-erro) 12%, transparent);
+  color: var(--aw-erro);
+}
+
+.aw-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 999px;
+  animation: aw-girar 700ms linear infinite;
+}
+
+.aw-spinner[hidden] {
+  display: none;
+}
+
+@keyframes aw-girar {
+  to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   Toast (fluxo de formulário sem JS)
+   ========================================================================== */
+.aw-toast {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 200;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  max-width: 22rem;
+  padding: 1rem 1.15rem;
+  background: var(--aw-fundo);
+  border: 1px solid var(--aw-linha);
+  border-left: 4px solid var(--aw-tinta-fraca);
+  border-radius: var(--aw-raio);
+  box-shadow: var(--aw-sombra);
+}
+
+.aw-toast--success { border-left-color: var(--aw-sucesso); }
+.aw-toast--warning { border-left-color: var(--aw-atencao); }
+.aw-toast--error   { border-left-color: var(--aw-erro); }
+
+.aw-toast-corpo p {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--aw-tinta-suave);
+}
+
+.aw-toast-fechar {
+  margin-left: auto;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--aw-tinta-fraca);
+}
+
+/* ==========================================================================
+   WhatsApp flutuante
+   ========================================================================== */
+.aw-whatsapp {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+  box-shadow: var(--aw-sombra);
+  transition: transform var(--aw-transicao);
+}
+
+.aw-whatsapp:hover {
+  transform: translateY(-2px);
+}
+
+/* Toast e botão não se sobrepõem. */
+.aw-toast ~ .aw-whatsapp,
+body:has(.aw-toast) .aw-whatsapp {
+  bottom: 6.5rem;
+}
+
+/* ==========================================================================
+   Blocos de conteúdo reutilizados
+   ========================================================================== */
+.section-cta {
+  padding-block: 3rem;
+  background: var(--aw-primaria);
+  color: #fff;
+}
+
+.cta-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.aw-diferenciais {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.aw-diferenciais li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem;
+  background: var(--aw-fundo-alt);
+  border-radius: var(--aw-raio-sm);
+  font-size: 0.9375rem;
+}
+
+.aw-ficha {
+  padding: 1.5rem;
+  background: var(--aw-fundo-alt);
+  border-radius: var(--aw-raio);
+}
+
+.aw-preco {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.aw-galeria {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+}
+
+.aw-galeria img {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  object-fit: cover;
+  border-radius: var(--aw-raio-sm);
+}
+
+.aw-video-capa {
+  position: relative;
+  display: block;
+  border-radius: var(--aw-raio);
+  overflow: hidden;
+}
+
+.aw-video-capa img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.aw-video-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(31 41 51 / 35%);
+}
+
+.aw-video-play::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 14px 0 14px 24px;
+  border-color: transparent transparent transparent #fff;
+}
+
+.aw-resultados li + li {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--aw-linha);
+}
+
+.aw-resultados h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.aw-resultados a:hover h2 {
+  color: var(--aw-acento);
+}
+
+.aw-resultados p {
+  margin-top: 0.25rem;
+  color: var(--aw-tinta-suave);
+  font-size: 0.9375rem;
+}
+
+/* ==========================================================================
+   Rodapé
+   ========================================================================== */
+.site-footer {
+  background: var(--aw-primaria);
+  color: #fff;
+}
+
+.site-footer a:hover {
+  color: rgb(255 255 255 / 75%);
+}
+
+.footer-titulo {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.footer-legal {
+  background: var(--aw-primaria);
+  border-top: 1px solid rgb(255 255 255 / 14%);
+}
+
+/* ==========================================================================
+   ADEMI-SE — componentes globais (header, rodapé, botões, títulos)
+   --------------------------------------------------------------------------
+   Valores do Figma "ADEMI - SE" (desktop 1600 / mobile 428). Breakpoints do
+   tema: o layout desktop vale a partir de 1400px (container de 1320px) e o
+   mobile abaixo de 768px. Entre 768 e 1399px é adaptação própria (não há
+   frame de tablet no Figma).
+   ========================================================================== */
+
+/* Container: conteúdo de 1320px no desktop (Figma: 140px de margem em 1600)
+   e 50px de respiro lateral no mobile (Figma 428). */
+@media (min-width: 1400px) {
+  .container {
+    max-width: calc(1320px + 3rem);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .container {
+    padding-inline: 50px;
+  }
+}
+
+/* --- Botões ------------------------------------------------------------- */
+.ademi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 48px;
+  padding-inline: 22px;
+  border: 1px solid transparent;
+  border-radius: 40px;
+  font-family: var(--aw-fonte);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color var(--aw-transicao), color var(--aw-transicao), border-color var(--aw-transicao);
+}
+
+.ademi-btn--contorno {
+  min-width: 254px;
+  border-color: var(--ademi-azul);
+  color: var(--ademi-azul);
+}
+
+.ademi-btn--contorno:hover {
+  background: var(--ademi-azul);
+  color: #fff;
+}
+
+.ademi-btn--contorno-claro {
+  min-width: 232px;
+  height: 47.5px;
+  border-color: #fff;
+  color: #fff;
+}
+
+.ademi-btn--contorno-claro:hover {
+  background: #fff;
+  color: var(--ademi-azul);
+}
+
+.ademi-btn--branco {
+  height: 40px;
+  min-width: 195px;
+  background: #fff;
+  color: var(--ademi-azul);
+}
+
+.ademi-btn--branco:hover {
+  background: var(--ademi-amarelo);
+}
+
+.ademi-btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* --- Títulos de seção --------------------------------------------------- */
+.ademi-cabecalho {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ademi-cabecalho--centro {
+  align-items: center;
+  text-align: center;
+}
+
+.ademi-titulo {
+  font-family: var(--aw-fonte-titulo);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ademi-azul);
+  text-wrap: balance;
+}
+
+.ademi-eyebrow {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Filete verde + amarelo (80×3) abaixo dos títulos */
+.ademi-regra {
+  display: block;
+  flex: none;
+  width: 80px;
+  height: 3px;
+  margin-top: 16px;
+  background: linear-gradient(to right, var(--ademi-verde) 50%, var(--ademi-amarelo) 50%);
+}
+
+/* Faixa verde/amarela sob o banner e sob a foto do "quem somos" */
+.ademi-faixa {
+  display: block;
+  height: 10px;
+  background: linear-gradient(to right, var(--ademi-verde) 50%, var(--ademi-amarelo) 50%);
+}
+
+@media (max-width: 767.98px) {
+  .ademi-titulo {
+    font-size: 24px;
+  }
+}
+
+/* --- Setas de carrossel (ei:arrow-up girado) ---------------------------- */
+.ademi-setas {
+  display: flex;
+  gap: 16px;
+}
+
+.ademi-seta {
+  display: inline-grid;
+  place-items: center;
+  width: 48.78px;
+  height: 48.78px;
+  color: var(--ademi-azul);
+  transition: opacity var(--aw-transicao), transform var(--aw-transicao);
+}
+
+.ademi-seta svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ademi-seta--prev svg {
+  transform: rotate(-90deg);
+}
+
+.ademi-seta--next svg {
+  transform: rotate(90deg);
+}
+
+.ademi-seta.swiper-button-disabled,
+.ademi-seta:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.ademi-seta.swiper-button-lock {
+  display: none;
+}
+
+.ademi-setas--claras .ademi-seta {
+  color: #fff;
+}
+
+.ademi-setas--mobile {
+  margin-top: 24px;
+}
+
+@media (min-width: 768px) {
+  .ademi-setas--mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ademi-setas--desktop {
+    display: none;
+  }
+}
+
+.ademi-icone {
+  display: block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
+@media (min-width: 768px) {
+  .ademi-so-mobile {
+    display: none !important;
+  }
+}
+
+/* --- Header ------------------------------------------------------------- */
+.ademi-header {
+  position: relative;
+  z-index: 50;
+  background: var(--ademi-azul);
+  color: #fff;
+}
+
+.ademi-header--sobreposto {
+  position: absolute;
+  inset: 0 0 auto;
+  background: transparent;
+}
+
+.ademi-header__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 96px;
+  padding-block: 23px;
+}
+
+.ademi-header__logo img {
+  width: 131px;
+  height: auto;
+}
+
+.ademi-header__nome {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.ademi-nav {
+  display: none;
+  align-items: center;
+  gap: 40px;
+}
+
+.ademi-nav__lista {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.ademi-nav__lista a {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: normal;
+  color: #fff;
+  transition: color var(--aw-transicao);
+}
+
+/* Sem estado "atual": os itens são âncoras da própria home, e o WordPress
+   marca todos como current-menu-item — deixariam o menu inteiro amarelo. */
+.ademi-nav__lista a:hover {
+  color: var(--ademi-amarelo);
+}
+
+.ademi-header__toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 36px;
+  color: #fff;
+  font-size: 32px;
+}
+
+@media (min-width: 1200px) {
+  .ademi-nav {
+    display: flex;
+  }
+
+  .ademi-header__toggle {
+    display: none;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .ademi-nav,
+  .ademi-nav__lista {
+    gap: 24px;
+  }
+
+  .ademi-nav__lista a {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ademi-header__barra {
+    min-height: 0;
+    padding-block: 30px 0;
+  }
+}
+
+.ademi-menu-mobile {
+  background: var(--ademi-azul);
+  color: #fff;
+}
+
+.ademi-menu-mobile__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 30px;
+}
+
+.ademi-menu-mobile__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 32px;
+  font-size: 20px;
+}
+
+/* --- Botões flutuantes -------------------------------------------------- */
+.ademi-flutuantes {
+  position: fixed;
+  right: 30px;
+  top: 50%;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transform: translateY(-50%);
+}
+
+.ademi-flutuantes__btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 40px;
+  color: #fff;
+  font-size: 20px;
+  transition: transform var(--aw-transicao);
+}
+
+.ademi-flutuantes__btn:hover {
+  transform: scale(1.08);
+}
+
+.ademi-flutuantes__btn--azul { background: var(--ademi-azul); }
+.ademi-flutuantes__btn--verde { background: var(--ademi-verde); }
+.ademi-flutuantes__btn--amarelo { background: var(--ademi-amarelo); }
+
+@media (max-width: 767.98px) {
+  .ademi-flutuantes {
+    right: 0;
+  }
+}
+
+/* --- Rodapé ------------------------------------------------------------- */
+.ademi-rodape {
+  padding-top: 60px;
+  color: var(--ademi-azul);
+}
+
+.ademi-rodape__grade {
+  display: grid;
+  gap: 24px;
+  padding-bottom: 64px;
+}
+
+.ademi-rodape__marca {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.ademi-rodape__logo img {
+  width: 122px;
+  height: auto;
+}
+
+.ademi-redes {
+  display: flex;
+  align-items: center;
+}
+
+.ademi-redes li + li {
+  margin-left: 16px;
+  padding-left: 16px;
+  border-left: 1px solid var(--ademi-cinza);
+}
+
+.ademi-redes a {
+  display: block;
+  padding-block: 3px;
+  font-size: 24px;
+  color: var(--ademi-azul);
+  transition: color var(--aw-transicao);
+}
+
+.ademi-redes a:hover {
+  color: var(--ademi-verde);
+}
+
+.ademi-rodape__titulo {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 16px;
+  font-family: var(--aw-fonte);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ademi-rodape__titulo .ademi-icone {
+  font-size: 20px;
+  color: var(--ademi-amarelo);
+}
+
+.ademi-rodape__contato {
+  font-size: 14px;
+  line-height: 2.4;
+}
+
+.ademi-rodape__contato span {
+  font-weight: 500;
+  color: var(--ademi-texto);
+}
+
+.ademi-rodape__contato strong {
+  font-weight: 600;
+}
+
+.ademi-rodape__links a {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 2;
+  text-decoration: underline;
+  text-underline-position: from-font;
+}
+
+.ademi-rodape__links a:hover,
+.ademi-rodape__contato a:hover {
+  color: var(--ademi-verde);
+}
+
+.ademi-rodape__endereco {
+  max-width: 285px;
+  font-size: 14px;
+  font-style: normal;
+  line-height: 1.6;
+  color: var(--ademi-texto);
+}
+
+.ademi-rodape__endereco strong {
+  font-weight: 600;
+}
+
+.ademi-rodape__legal {
+  background: var(--ademi-rodape-legal);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ademi-texto);
+}
+
+.ademi-rodape__legal-barra {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-block: 24px 14px;
+}
+
+.ademi-rodape__legal a:not(.ademi-rodape__credito) {
+  color: var(--ademi-azul);
+  text-decoration: underline;
+}
+
+.ademi-rodape__credito {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+@media (max-width: 767.98px) {
+  .ademi-rodape .container {
+    padding-inline: 72px 50px;
+  }
+
+  .ademi-rodape__grade {
+    padding-bottom: 32px;
+  }
+}
+
+@media (min-width: 768px) {
+  .ademi-rodape__grade {
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    row-gap: 40px;
+  }
+
+  .ademi-rodape__marca {
+    align-items: center;
+  }
+
+  .ademi-rodape__logo img {
+    width: 162px;
+  }
+
+  .ademi-rodape__legal-barra {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 45px;
+    padding-block: 8px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .ademi-rodape__grade {
+    grid-template-columns: 248px repeat(4, auto);
+  }
+
+  .ademi-rodape__col--local {
+    width: 308px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .ademi-rodape__legal-barra p {
+    padding-left: 20px;
+  }
+
+  .ademi-rodape__credito {
+    margin-right: 18px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ademi-rodape__col--local { order: 1; }
+  .ademi-rodape__col--menu { order: 2; }
+}

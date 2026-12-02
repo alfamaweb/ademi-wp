@@ -1,0 +1,53 @@
+{
+    "key": "group_ademi_equipe",
+    "title": "Membro da equipe",
+    "fields": [
+        {
+            "key": "field_ademi_cargo",
+            "label": "Cargo",
+            "name": "cargo",
+            "type": "text",
+            "instructions": "Ex.: Presidente",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_empresa",
+            "label": "Empresa",
+            "name": "empresa",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            }
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "equipe"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1796044657
+}

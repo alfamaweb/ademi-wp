@@ -1,0 +1,652 @@
+{
+    "key": "group_ademi_lp",
+    "title": "LP — Associe-se",
+    "fields": [
+        {
+            "key": "field_ademi_tab_hero",
+            "label": "Banner",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_ademi_lp_hero_imagem",
+            "label": "Imagem de fundo",
+            "name": "lp_hero_imagem",
+            "type": "image",
+            "instructions": "Mín. 2200×1467. Recebe sobreposição escura de 50%.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "mime_types": ""
+        },
+        {
+            "key": "field_ademi_lp_hero_titulo",
+            "label": "Título (linha 1)",
+            "name": "lp_hero_titulo",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_lp_hero_subtitulo",
+            "label": "Título (linha 2)",
+            "name": "lp_hero_subtitulo",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_tab_quem_somos",
+            "label": "Quem somos",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_ademi_lp_qs_titulo",
+            "label": "Título",
+            "name": "lp_qs_titulo",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_lp_qs_texto",
+            "label": "Texto",
+            "name": "lp_qs_texto",
+            "type": "wysiwyg",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "tabs": "visual",
+            "toolbar": "basic",
+            "media_upload": 0,
+            "delay": 1
+        },
+        {
+            "key": "field_ademi_lp_qs_imagem",
+            "label": "Imagem",
+            "name": "lp_qs_imagem",
+            "type": "image",
+            "instructions": "Proporção ~757×513.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "mime_types": ""
+        },
+        {
+            "key": "field_ademi_lp_qs_numeros",
+            "label": "Números",
+            "name": "lp_qs_numeros",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "sub_fields": [
+                {
+                    "key": "field_ademi_lp_qs_numeros_icone",
+                    "label": "Ícone",
+                    "name": "icone",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "30",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "building-2-line": "Prédio",
+                        "workflow": "Rede / fluxo"
+                    },
+                    "return_format": "value",
+                    "ui": 0,
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "default_value": "building-2-line",
+                    "parent_repeater": "field_ademi_lp_qs_numeros"
+                },
+                {
+                    "key": "field_ademi_lp_qs_numeros_valor",
+                    "label": "Valor",
+                    "name": "valor",
+                    "type": "text",
+                    "instructions": "Ex.: + de 1000",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "30",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_ademi_lp_qs_numeros"
+                },
+                {
+                    "key": "field_ademi_lp_qs_numeros_rotulo",
+                    "label": "Rótulo",
+                    "name": "rotulo",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "40",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_ademi_lp_qs_numeros"
+                }
+            ],
+            "layout": "table",
+            "button_label": "Adicionar número",
+            "min": 0,
+            "max": 0,
+            "collapsed": ""
+        },
+        {
+            "key": "field_ademi_lp_qs_botao",
+            "label": "Botão",
+            "name": "lp_qs_botao",
+            "type": "link",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array"
+        },
+        {
+            "key": "field_ademi_tab_beneficios",
+            "label": "Benefícios",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_ademi_lp_ben_eyebrow",
+            "label": "Chamada (acima do título)",
+            "name": "lp_ben_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_lp_ben_titulo",
+            "label": "Título",
+            "name": "lp_ben_titulo",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_lp_ben_itens",
+            "label": "Cards",
+            "name": "lp_ben_itens",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "sub_fields": [
+                {
+                    "key": "field_ademi_lp_ben_itens_icone",
+                    "label": "Ícone",
+                    "name": "icone",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "25",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "building-2": "Prédio",
+                        "chart-line": "Gráfico",
+                        "briefcase-business": "Maleta",
+                        "shield-check": "Escudo"
+                    },
+                    "return_format": "value",
+                    "ui": 0,
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "default_value": "building-2",
+                    "parent_repeater": "field_ademi_lp_ben_itens"
+                },
+                {
+                    "key": "field_ademi_lp_ben_itens_titulo",
+                    "label": "Título",
+                    "name": "titulo",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "75",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent_repeater": "field_ademi_lp_ben_itens"
+                },
+                {
+                    "key": "field_ademi_lp_ben_itens_descricao",
+                    "label": "Descrição",
+                    "name": "descricao",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "rows": 3,
+                    "new_lines": "",
+                    "parent_repeater": "field_ademi_lp_ben_itens"
+                }
+            ],
+            "layout": "block",
+            "button_label": "Adicionar card",
+            "min": 0,
+            "max": 0,
+            "collapsed": ""
+        },
+        {
+            "key": "field_ademi_tab_ademicast",
+            "label": "AdemiCast",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_ademi_lp_cast_titulo",
+            "label": "Título da seção",
+            "name": "lp_cast_titulo",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_lp_cast_selo",
+            "label": "Selo",
+            "name": "lp_cast_selo",
+            "type": "text",
+            "instructions": "Ex.: Assista agora",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_lp_cast_video_titulo",
+            "label": "Título do vídeo",
+            "name": "lp_cast_video_titulo",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_lp_cast_imagem",
+            "label": "Capa do vídeo",
+            "name": "lp_cast_imagem",
+            "type": "image",
+            "instructions": "Proporção 3:1 (1320×440).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "mime_types": ""
+        },
+        {
+            "key": "field_ademi_lp_cast_video",
+            "label": "Link do vídeo",
+            "name": "lp_cast_video",
+            "type": "url",
+            "instructions": "YouTube ou Vimeo. Abre em um modal na própria página.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_tab_equipe",
+            "label": "Equipe",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_ademi_lp_eq_titulo",
+            "label": "Título",
+            "name": "lp_eq_titulo",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_lp_eq_grupos",
+            "label": "Grupos exibidos (ordem do seletor)",
+            "name": "lp_eq_grupos",
+            "type": "taxonomy",
+            "instructions": "Os membros são cadastrados em Equipe. Vazio exibe todos os grupos.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "grupo_equipe",
+            "field_type": "multi_select",
+            "return_format": "id",
+            "add_term": 0,
+            "save_terms": 0,
+            "load_terms": 0,
+            "multiple": 0,
+            "allow_null": 0
+        },
+        {
+            "key": "field_ademi_tab_ex_presidentes",
+            "label": "Ex-presidentes",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_ademi_lp_ex_titulo",
+            "label": "Título",
+            "name": "lp_ex_titulo",
+            "type": "text",
+            "instructions": "Os itens vêm de Ex-presidentes, ordenados pelo ano de início.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_tab_noticias",
+            "label": "Notícias",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_ademi_lp_not_eyebrow",
+            "label": "Chamada (acima do título)",
+            "name": "lp_not_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_lp_not_titulo",
+            "label": "Título",
+            "name": "lp_not_titulo",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_lp_not_quantidade",
+            "label": "Quantidade de notícias",
+            "name": "lp_not_quantidade",
+            "type": "number",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 6,
+            "min": 1,
+            "max": 12,
+            "step": 1
+        },
+        {
+            "key": "field_ademi_lp_not_cta",
+            "label": "Texto do link do card",
+            "name": "lp_not_cta",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_tab_associados",
+            "label": "Associados",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_ademi_lp_ass_titulo",
+            "label": "Título",
+            "name": "lp_ass_titulo",
+            "type": "text",
+            "instructions": "Os itens vêm de Associados.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_tab_formulario",
+            "label": "Formulário",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_ademi_lp_form_eyebrow",
+            "label": "Chamada (só no mobile)",
+            "name": "lp_form_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_lp_form_titulo",
+            "label": "Título",
+            "name": "lp_form_titulo",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_ademi_lp_form_texto",
+            "label": "Texto",
+            "name": "lp_form_texto",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_ademi_lp_form_botao",
+            "label": "Texto do botão",
+            "name": "lp_form_botao",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-lp.php"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content",
+        "excerpt",
+        "discussion",
+        "comments",
+        "featured_image"
+    ],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1796044657
+}
