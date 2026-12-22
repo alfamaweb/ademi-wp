@@ -389,6 +389,73 @@ function ademi_noticia_pedida()
 	return ($post && 'publish' === $post->post_status) ? $post : null;
 }
 
+/**
+ * Página de notícias do carrossel da LP, da mais recente para a mais antiga.
+ *
+ * O ID desempata posts com a mesma data: sem isso, um post poderia se repetir
+ * ou sumir entre uma página e outra.
+ *
+ * @param int $lp_id  ID da página da LP (lê lp_not_quantidade).
+ * @param int $pagina Página, a partir de 1.
+ */
+function ademi_noticias_query($lp_id, $pagina = 1)
+{
+	return new WP_Query(array(
+		'post_type'           => 'post',
+		'post_status'         => 'publish',
+		'posts_per_page'      => max(1, (int) aw_field('lp_not_quantidade', $lp_id, 6)),
+		'paged'               => max(1, (int) $pagina),
+		'orderby'             => array('date' => 'DESC', 'ID' => 'DESC'),
+		'ignore_sticky_posts' => true,
+	));
+}
+
+/** Card "Ver mais": próxima página de notícias (nonce validado no controller). */
+add_filter('aw_ajax_acoes', function ($acoes) {
+	$acoes['ademi_noticias'] = 'ademi_ajax_noticias';
+
+	return $acoes;
+});
+function ademi_ajax_noticias()
+{
+	// phpcs:disable WordPress.Security.NonceVerification -- validado em AW_Ajax_Controller::despachar().
+	$lp_id  = isset($_POST['lp']) ? absint($_POST['lp']) : 0;
+	$pagina = isset($_POST['pagina']) ? max(1, absint($_POST['pagina'])) : 1;
+	// phpcs:enable
+
+	if (!$lp_id || 'publish' !== get_post_status($lp_id) || ADEMI_TPL_LP !== get_page_template_slug($lp_id)) {
+		wp_send_json_error(array('mensagem' => __('Página inválida.', 'alfama-web')), 400);
+	}
+
+	$q = ademi_noticias_query($lp_id, $pagina);
+
+	// Página que deixou de existir (posts removidos): recomeça do início.
+	if (!$q->posts && $pagina > 1) {
+		$pagina = 1;
+		$q      = ademi_noticias_query($lp_id);
+	}
+
+	$cta = aw_field('lp_not_cta', $lp_id, '');
+
+	ob_start();
+	foreach ($q->posts as $post) {
+		get_template_part('template-parts/lp/noticia-card', null, array('post_id' => $post->ID, 'cta' => $cta));
+	}
+	$cards = trim(ob_get_clean());
+
+	ob_start();
+	foreach ($q->posts as $post) {
+		get_template_part('template-parts/lp/noticia-modal', null, array('post_id' => $post->ID));
+	}
+	$modais = trim(ob_get_clean());
+
+	wp_send_json_success(array(
+		'cards'   => $cards,
+		'modais'  => $modais,
+		'proxima' => $pagina < (int) $q->max_num_pages ? $pagina + 1 : 1, // Após a última, volta às mais recentes.
+	));
+}
+
 /** Permalink de post publicado aponta para o modal (inclui o "Ver post" do admin). */
 add_filter('post_link', function ($url, $post) {
 	if ('post' === $post->post_type && 'publish' === $post->post_status && !is_preview()) {

@@ -5,6 +5,7 @@
  *  - Equipe: seletor de grupo alterna o painel e as setas do cabeçalho
  *    passam a controlar o carrossel visível.
  *  - Ex-presidentes: seletor de anos (mobile) sincronizado com o carrossel.
+ *  - Notícias: modal e card "Ver mais" (próximos posts via AJAX).
  *  - AdemiCast: vídeo em <dialog>, com o iframe criado só no clique.
  */
 (function () {
@@ -177,11 +178,11 @@
 			}, 200);
 		}
 
-		$$('[data-ademi-noticia]').forEach(function (link) {
-			link.addEventListener('click', function (e) {
-				if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) { return; }
-				if (abrir(link.getAttribute('data-ademi-noticia'), link)) { e.preventDefault(); }
-			});
+		// Delegado: os cards são trocados pelo "Ver mais".
+		$('#noticias').addEventListener('click', function (e) {
+			var link = e.target.closest('[data-ademi-noticia]');
+			if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) { return; }
+			if (abrir(link.getAttribute('data-ademi-noticia'), link)) { e.preventDefault(); }
 		});
 
 		dialog.addEventListener('close', function () {
@@ -224,6 +225,105 @@
 			if (secao) { secao.scrollIntoView(); }
 			abrir(pedida, null);
 		}
+	}
+
+	/* Notícias: card "Ver mais" ------------------------------------------ */
+	function iniciarVerMais() {
+		var secao = $('#noticias');
+		var btn = $('[data-ademi-vermais]', secao || document);
+		if (!secao || !btn || !window.AW) { return; }
+
+		var AW = window.AW;
+		var el = $('.swiper', secao);
+		var lista = $('.swiper-wrapper', el);
+		var slideMais = btn.closest('[data-ademi-vermais-slide]');
+		var erro = $('[data-ademi-vermais-erro]', slideMais);
+		var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		var VOLTA = semMovimento ? 0 : 800; // ms; o fade em lp.css (.is-trocando) acompanha
+		var carregando = false;
+
+		function buscar() {
+			var body = new FormData();
+			body.set('action', 'ademi_noticias');
+			body.set('nonce', AW.nonce || '');
+			body.set('lp', btn.getAttribute('data-lp'));
+			body.set('pagina', btn.getAttribute('data-pagina'));
+
+			return fetch(AW.ajaxUrl, { method: 'POST', credentials: 'same-origin', body: body })
+				.then(function (r) { return r.json(); })
+				.then(function (r) {
+					if (!r || !r.success || !r.data.cards) { throw new Error('ademi_noticias'); }
+					return r.data;
+				});
+		}
+
+		function trocar(dados) {
+			var tmp = document.createElement('div');
+
+			// Modais dos novos posts (um deles pode já existir, via ?noticia=).
+			tmp.innerHTML = dados.modais;
+			$$('template', tmp).forEach(function (tpl) {
+				if (!document.getElementById(tpl.id)) { secao.appendChild(tpl); }
+			});
+
+			tmp.innerHTML = dados.cards;
+			var novos = Array.prototype.slice.call(tmp.children);
+
+			Array.prototype.slice.call(lista.children).forEach(function (li) {
+				if (li !== slideMais) { li.remove(); }
+			});
+			novos.forEach(function (li, i) {
+				$('.ademi-noticia', li).style.setProperty('--ademi-i', String(i));
+				lista.insertBefore(li, slideMais);
+			});
+
+			btn.setAttribute('data-pagina', String(dados.proxima));
+
+			el.classList.remove('is-trocando');
+			if (el.swiper) {
+				el.swiper.update();
+				el.swiper.slideTo(0, 0);
+				// Mesma quantidade de slides não dispara o evento: força o módulo
+				// de acessibilidade a rotular os novos.
+				el.swiper.emit('slidesLengthChange');
+			}
+
+			// O botão clicado ficou fora da tela: o foco segue para a 1ª notícia nova.
+			var link = $('[data-ademi-noticia]', novos[0]);
+			if (link) { link.focus({ preventScroll: true }); }
+
+			// Entrada dos cards com a mesma animação da página (fade + subida).
+			void lista.offsetWidth;
+			novos.forEach(function (li) { $('.ademi-noticia', li).classList.add('is-visivel'); });
+		}
+
+		function estado(ocupado) {
+			carregando = ocupado;
+			btn.classList.toggle('is-carregando', ocupado);
+			btn.setAttribute('aria-disabled', String(ocupado));
+			lista.setAttribute('aria-busy', String(ocupado));
+		}
+
+		btn.addEventListener('click', function (e) {
+			// defaultPrevented: o Swiper cancela o clique que encerra um arraste.
+			if (carregando || e.defaultPrevented) { return; }
+
+			erro.textContent = '';
+			estado(true);
+
+			buscar().then(function (dados) {
+				el.classList.add('is-trocando');
+				if (el.swiper) { el.swiper.slideTo(0, VOLTA); }
+
+				setTimeout(function () {
+					trocar(dados);
+					estado(false);
+				}, VOLTA);
+			}).catch(function () {
+				erro.textContent = AW.i18n.erroGenerico;
+				estado(false);
+			});
+		});
 	}
 
 	/* Animações de entrada ---------------------------------------------- */
@@ -297,6 +397,7 @@
 
 	iniciarVideo();
 	iniciarNoticias();
+	iniciarVerMais();
 	iniciarAnimacoes();
 
 	// O Swiper vem do rodapé e o app.js o inicia no DOMContentLoaded/load.

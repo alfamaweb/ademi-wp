@@ -1,5 +1,12 @@
 # Changelog
 
+## ADEMI-SE 1.1.0 — 2026-12-22
+
+### Adicionado
+
+- Notícias: card fixo "Ver mais" no fim do carrossel — carrega via AJAX (`ademi_noticias`) os próximos posts no lugar dos atuais e volta ao início. Depois da última página, recomeça pelos mais recentes
+- `template-parts/lp/noticia-card.php` — card único para a carga inicial e o AJAX
+
 ## ADEMI-SE 1.0.0 — 2026-11-30
 
 LP "Associe-se" a partir do Figma `ADEMI - SE` (desktop `329:1437`, mobile `342:2089`).

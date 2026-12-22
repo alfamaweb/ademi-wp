@@ -996,7 +996,81 @@
   outline-offset: 3px;
 }
 
+/* Card fixo "Ver mais": sem foto, o degradê parte do azul claro da marca */
+.ademi-noticia--vermais {
+  align-items: center;
+  justify-content: center;
+  background: var(--ademi-degrade);
+}
+
+.ademi-noticia__vermais {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: inherit;
+  font-family: var(--aw-fonte-titulo);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.ademi-noticia__vermais .ademi-icone {
+  font-size: 64px;
+  transform: rotate(90deg);
+  transition: color var(--aw-transicao), translate var(--aw-transicao);
+}
+
+.ademi-noticia__vermais:is(:hover, :focus-visible) .ademi-icone {
+  color: var(--ademi-amarelo);
+  translate: 6px 0;
+}
+
+.ademi-noticia__vermais.is-carregando {
+  cursor: progress;
+}
+
+.ademi-noticia__vermais.is-carregando .ademi-icone {
+  animation: ademi-vermais 600ms ease-in-out infinite alternate;
+}
+
+@keyframes ademi-vermais {
+  to {
+    opacity: 0.4;
+    translate: 10px 0;
+  }
+}
+
+.ademi-noticia__erro {
+  position: absolute;
+  inset: auto 20px 24px;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Troca: o carrossel volta ao início (800ms, lp.js) e os cards somem no fim */
+.ademi-not .is-trocando .swiper-slide {
+  opacity: 0;
+  transition: opacity 350ms ease-in 450ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ademi-noticia__vermais.is-carregando .ademi-icone {
+    animation: none;
+  }
+
+  .ademi-not .is-trocando .swiper-slide {
+    transition: none;
+  }
+}
+
 @media (max-width: 767.98px) {
+  .ademi-noticia__vermais {
+    font-size: 16px;
+  }
+
   .ademi-not__eyebrow {
     font-size: 20px;
   }
