@@ -1,5 +1,13 @@
 # Changelog
 
+## ADEMI-SE 1.2.0 — 2026-12-28
+
+### Alterado
+
+- Quem somos: coluna de texto com altura máxima (500px; 520px no mobile) e rolagem interna no texto
+- Associados: card só com a logo, clicável quando o campo "Link do site" está preenchido; carrossel com 2 / 3 / 4 / 5 / 6 itens (base / 576 / 768 / 992 / 1200px)
+- `group_ademi_associado.json`: removidos endereço, contatos, Instagram, e-mail e telefone
+
 ## ADEMI-SE 1.1.0 — 2026-12-22
 
 ### Adicionado

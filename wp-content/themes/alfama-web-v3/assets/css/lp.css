@@ -226,6 +226,50 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 30px;
+  max-height: 500px;
+}
+
+.ademi-qs__corpo > * {
+  flex: none;
+}
+
+/* Texto longo rola aqui dentro; números e botão ficam sempre visíveis. */
+.ademi-qs__corpo > .ademi-qs__texto {
+  flex: 0 1 auto;
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Barra de 3px com 15px de respiro: só ocupa espaço quando há rolagem, então
+   um texto curto mantém a largura do Figma. */
+.ademi-qs__texto::-webkit-scrollbar {
+  width: 18px;
+}
+
+.ademi-qs__texto::-webkit-scrollbar-button {
+  display: none;
+}
+
+.ademi-qs__texto::-webkit-scrollbar-track,
+.ademi-qs__texto::-webkit-scrollbar-thumb {
+  border-left: 15px solid transparent;
+  background-clip: padding-box;
+}
+
+.ademi-qs__texto::-webkit-scrollbar-track {
+  background-color: var(--ademi-cinza);
+}
+
+.ademi-qs__texto::-webkit-scrollbar-thumb {
+  background-color: var(--ademi-azul);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .ademi-qs__texto {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ademi-azul) var(--ademi-cinza);
+  }
 }
 
 .ademi-prosa {
@@ -279,6 +323,10 @@
 }
 
 @media (max-width: 767.98px) {
+  .ademi-qs__corpo {
+    max-height: 520px;
+  }
+
   .ademi-qs .ademi-qs__midia .ademi-faixa {
     height: 6px;
   }
@@ -1102,99 +1150,50 @@
   color: #fff;
 }
 
-.ademi-assoc {
-  display: flex;
-  flex-direction: column;
-  padding: 18px 16px 17px;
+/* Card só com a logo; com site cadastrado, o card inteiro é o link. */
+.ademi-assoc__card {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  min-height: 0;
+  aspect-ratio: 3 / 2;
+  padding: 20px;
   background: var(--ademi-vidro);
   border: 1px solid var(--ademi-vidro-borda);
   border-radius: 20px;
+  transition: border-color var(--aw-transicao);
 }
 
-.ademi-assoc__topo {
-  display: flex;
-  gap: 16px;
+a.ademi-assoc__card:hover {
+  border-color: var(--ademi-amarelo);
+}
+
+/* Contorno para dentro: o carrossel corta o que passa da borda. */
+a.ademi-assoc__card:focus-visible {
+  outline-color: var(--ademi-amarelo);
+  outline-offset: -4px;
 }
 
 .ademi-assoc__logo {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 120px;
-  height: 100px;
-  border-radius: 15px;
-  background: var(--ademi-azul);
-}
-
-.ademi-assoc__logo img {
-  width: 67px;
-  height: 67px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
   object-fit: contain;
 }
 
+/* Reserva para associado sem logo cadastrada. */
 .ademi-assoc__nome {
-  margin-top: 19px;
-  font-family: var(--aw-fonte);
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 1.3;
-  color: #fff;
-}
-
-.ademi-assoc__contatos {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 8px;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.3;
-  color: var(--ademi-cinza);
-}
-
-.ademi-assoc__contatos .ademi-icone {
-  font-size: 21px;
-}
-
-.ademi-assoc__contatos:hover {
-  color: #fff;
-}
-
-.ademi-assoc__endereco {
-  margin-top: 24px;
   font-size: 14px;
-  line-height: 1.6;
-  color: var(--ademi-cinza);
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
-.ademi-assoc__canais {
-  display: grid;
-  grid-auto-columns: 1fr;
-  grid-auto-flow: column;
-  margin-top: auto;
-  padding-inline: 4px;
-}
-
-.ademi-assoc__canais li {
-  display: flex;
-  justify-content: center;
-}
-
-.ademi-assoc__canais li + li {
-  border-left: 1px solid var(--ademi-vidro-borda);
-}
-
-.ademi-assoc__canais a {
-  display: grid;
-  place-items: center;
-  height: 30px;
-  font-size: 25.5px;
-  color: #fff;
-  transition: color var(--aw-transicao);
-}
-
-.ademi-assoc__canais a:hover {
-  color: var(--ademi-amarelo);
+@media (max-width: 767.98px) {
+  .ademi-assoc__card {
+    padding: 16px;
+  }
 }
 
 /* ==========================================================================

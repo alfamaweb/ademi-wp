@@ -32,7 +32,7 @@
 - **Gotham** (títulos) é fonte comercial: declarada só com `local()`; sem os arquivos licenciados, cai para Montserrat. Para usar no site, adicione os `.woff2` em `assets/fonts/` e a `url()` em `assets/css/fonts.css`.
 - A faixa escura de 48px no topo do frame do Figma (sem conteúdo) foi tratada como moldura do mockup e não foi implementada.
 - Textos que diferem entre desktop e mobile no Figma usam um campo só (ex.: título do formulário; "Localização" × "Localização e Funcionamento"). A chamada "Venha fazer parte" do formulário aparece só no mobile, como no Figma.
-- Botões flutuantes e ícones de redes só aparecem com o link cadastrado. Instagram, LinkedIn e YouTube da ADEMI e os contatos dos associados **não estão no Figma** — cadastrar no painel.
+- Botões flutuantes e ícones de redes só aparecem com o link cadastrado. Instagram, LinkedIn e YouTube da ADEMI e o site dos associados **não estão no Figma** — cadastrar no painel.
 - Seção sem conteúdo não é impressa (sem texto de fallback no PHP).
 - **Notícias sem página interna:** o single de post faz 301 para a LP com `?noticia={slug}`, que abre o modal (Figma "Pop-up Notícia" 434:4337). O permalink dos posts já aponta para essa URL, posts saem do sitemap e a URL compartilhada gera Open Graph da notícia. Pré-visualização de rascunho continua funcionando.
 - **Animações:** fade + subida ao entrar na tela (protótipo "LP - Animada" 320:4315); duração/curva estimadas (700ms), o protótipo não expõe esses valores. Respeita `prefers-reduced-motion`.

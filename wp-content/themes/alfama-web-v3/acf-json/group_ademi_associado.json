@@ -3,87 +3,15 @@
     "title": "Associado",
     "fields": [
         {
-            "key": "field_ademi_endereco",
-            "label": "Endereço",
-            "name": "endereco",
-            "type": "textarea",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "rows": 2,
-            "new_lines": ""
-        },
-        {
-            "key": "field_ademi_contatos",
-            "label": "Link de 'Contatos'",
-            "name": "contatos",
-            "type": "url",
-            "instructions": "Opcional (ex.: página de contato da empresa).",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            }
-        },
-        {
-            "key": "field_ademi_instagram",
-            "label": "Instagram",
-            "name": "instagram",
-            "type": "url",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "50",
-                "class": "",
-                "id": ""
-            }
-        },
-        {
-            "key": "field_ademi_email",
-            "label": "E-mail",
-            "name": "email",
-            "type": "email",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "50",
-                "class": "",
-                "id": ""
-            }
-        },
-        {
-            "key": "field_ademi_telefone",
-            "label": "Telefone",
-            "name": "telefone",
-            "type": "text",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "50",
-                "class": "",
-                "id": ""
-            }
-        },
-        {
             "key": "field_ademi_site",
-            "label": "Site",
+            "label": "Link do site",
             "name": "site",
             "type": "url",
-            "instructions": "",
+            "instructions": "Abre em nova aba ao clicar na logo. Sem link, o card não é clicável.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "50",
+                "width": "",
                 "class": "",
                 "id": ""
             }
@@ -107,5 +35,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796044657
+    "modified": 1798484068
 }

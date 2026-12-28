@@ -3,7 +3,8 @@
  * LP — "Conheça alguns dos nossos Associados" (Figma 329:1456 / mobile 342:2325).
  *
  * Campo: lp_ass_titulo. Itens: CPT associado (título = nome, imagem destacada
- * = logo, campos endereco/contatos/instagram/email/telefone/site).
+ * = logo, campo site = link do card). O card mostra só a logo; sem site
+ * cadastrado, não é clicável.
  *
  * @package AlfamaWeb
  */
@@ -16,13 +17,6 @@ $q      = ademi_query('associado');
 if (!$q->have_posts()) {
 	return;
 }
-
-$canais = array(
-	'instagram' => array('icone' => 'instagram', 'rotulo' => 'Instagram'),
-	'email'     => array('icone' => 'mail', 'rotulo' => 'E-mail'),
-	'telefone'  => array('icone' => 'call', 'rotulo' => __('Telefone', 'alfama-web')),
-	'site'      => array('icone' => 'link', 'rotulo' => __('Site', 'alfama-web')),
-);
 ?>
 <section class="ademi-secao ademi-ass" id="associados" aria-labelledby="ademi-ass-titulo">
 	<div class="container">
@@ -35,50 +29,32 @@ $canais = array(
 		</header>
 
 		<div class="swiper" data-aw-swiper='<?php echo esc_attr(ademi_swiper_json('ademi-ass', array(
-			'spaceBetween' => 30,
-			'breakpoints'  => array('768' => array('slidesPerView' => 2), '1200' => array('slidesPerView' => 4)),
+			'slidesPerView'            => 2,
+			'spaceBetween'             => 16,
+			'centerInsufficientSlides' => true,
+			'breakpoints'              => array(
+				'576'  => array('slidesPerView' => 3, 'spaceBetween' => 16),
+				'768'  => array('slidesPerView' => 4, 'spaceBetween' => 20),
+				'992'  => array('slidesPerView' => 5, 'spaceBetween' => 20),
+				'1200' => array('slidesPerView' => 6, 'spaceBetween' => 24),
+			),
 		))); ?>'>
 			<ul class="swiper-wrapper">
 				<?php while ($q->have_posts()) : $q->the_post();
-					$pid      = get_the_ID();
-					$endereco = aw_field('endereco', $pid, '');
-					$contatos = aw_field('contatos', $pid, '');
+					$site = aw_field('site', get_the_ID(), '');
+					$tag  = $site ? 'a' : 'div';
 					?>
 					<li class="swiper-slide ademi-assoc">
-						<div class="ademi-assoc__topo">
-							<span class="ademi-assoc__logo">
-								<?php if (has_post_thumbnail()) : ?>
-									<?php the_post_thumbnail('thumbnail', array('loading' => 'lazy', 'alt' => get_the_title())); ?>
-								<?php endif; ?>
-							</span>
-							<div>
-								<h3 class="ademi-assoc__nome"><?php the_title(); ?></h3>
-								<?php if ($contatos) : ?>
-									<a class="ademi-assoc__contatos" href="<?php echo esc_url($contatos); ?>" target="_blank" rel="noopener noreferrer"><?php ademi_icone('contacts'); ?><?php esc_html_e('Contatos', 'alfama-web'); ?></a>
-								<?php endif; ?>
-							</div>
-						</div>
-
-						<?php if ($endereco) : ?>
-							<p class="ademi-assoc__endereco"><?php echo esc_html($endereco); ?></p>
-						<?php endif; ?>
-
-						<ul class="ademi-assoc__canais">
-							<?php foreach ($canais as $campo => $c) :
-								$valor = aw_field($campo, $pid, '');
-								if (!$valor) {
-									continue;
-								}
-								$externo = in_array($campo, array('instagram', 'site'), true);
-								?>
-								<li>
-									<a href="<?php echo esc_url(ademi_href_rede($campo, $valor)); ?>"<?php echo $externo ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
-										<span class="sr-only"><?php echo esc_html($c['rotulo'] . ' — ' . get_the_title()); ?></span>
-										<?php ademi_icone($c['icone']); ?>
-									</a>
-								</li>
-							<?php endforeach; ?>
-						</ul>
+						<<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput ?> class="ademi-assoc__card"<?php if ($site) : ?> href="<?php echo esc_url($site); ?>" target="_blank" rel="noopener noreferrer" draggable="false"<?php endif; ?>>
+							<?php if (has_post_thumbnail()) : ?>
+								<?php the_post_thumbnail('medium', array('class' => 'ademi-assoc__logo', 'loading' => 'lazy', 'draggable' => 'false', 'sizes' => '180px', 'alt' => get_the_title())); ?>
+							<?php else : ?>
+								<span class="ademi-assoc__nome"><?php the_title(); ?></span>
+							<?php endif; ?>
+							<?php if ($site) : ?>
+								<span class="sr-only"><?php esc_html_e('(abre o site em nova aba)', 'alfama-web'); ?></span>
+							<?php endif; ?>
+						</<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 					</li>
 				<?php endwhile; wp_reset_postdata(); ?>
 			</ul>

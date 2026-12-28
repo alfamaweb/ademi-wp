@@ -6,6 +6,9 @@
  * imagem sobe para logo abaixo do título — resolvido com grid-template-areas,
  * sem duplicar markup.
  *
+ * A coluna tem altura máxima: texto longo rola dentro de .ademi-qs__texto, e
+ * os números e o botão ficam sempre visíveis.
+ *
  * Campos: lp_qs_titulo, lp_qs_texto, lp_qs_imagem, lp_qs_numeros, lp_qs_botao.
  *
  * @package AlfamaWeb
@@ -39,7 +42,7 @@ if (!$titulo && !$texto) {
 		<?php endif; ?>
 
 		<div class="ademi-qs__corpo">
-			<div class="ademi-prosa"><?php echo wp_kses_post($texto); ?></div>
+			<div class="ademi-prosa ademi-qs__texto" role="region" aria-labelledby="ademi-qs-titulo" tabindex="0"><?php echo wp_kses_post($texto); ?></div>
 
 			<?php if ($numeros) : ?>
 				<ul class="ademi-numeros">
