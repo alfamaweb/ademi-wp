@@ -890,16 +890,38 @@
     display: none;
   }
 
+  /* Uma coluna livre à direita para o texto do último item visível. O Swiper
+     desconta o padding da largura útil. --colunas = slidesPerView + 1. */
+  .ademi-ex .ademi-ex__swiper {
+    --colunas: 3;
+    padding-right: calc((100% + 8px) / var(--colunas));
+  }
+
+  /* Foto na coluna do slide e texto na coluna seguinte (transborda o slide),
+     acima ou abaixo da linha. 8px = spaceBetween do carrossel. */
   .ademi-ex__item {
-    gap: 32px;
+    display: grid;
+    grid-template-rows: minmax(180px, 1fr) 15px minmax(180px, 1fr);
+    grid-template-columns: 100% 100%;
+    gap: 32px 8px;
   }
 
-  .ademi-ex__item--invertido {
-    flex-direction: column-reverse;
+  .ademi-ex__midia,
+  .ademi-ex__texto {
+    grid-row: 1;
+    transition: opacity 300ms ease;
   }
 
-  .ademi-ex__midia {
-    height: 180px;
+  .ademi-ex__midia { grid-column: 1; }
+  .ademi-ex__texto { grid-column: 2; padding-right: 16px; } /* respiro até a foto seguinte */
+
+  .ademi-ex__item--invertido :is(.ademi-ex__midia, .ademi-ex__texto) {
+    grid-row: 3;
+  }
+
+  /* Item que não cabe inteiro (foto sem texto, ou o contrário): só o marco. */
+  .ademi-ex__item.is-cortado :is(.ademi-ex__midia, .ademi-ex__texto) {
+    opacity: 0;
   }
 
   .ademi-ex__midia img {
@@ -912,17 +934,23 @@
 
   .ademi-ex__marco {
     display: block;
+    grid-row: 2;
+    grid-column: 1;
     height: 15px;
     background:
       radial-gradient(circle at 7.5px 7.5px, var(--marco) 7.5px, transparent 8px) no-repeat,
       linear-gradient(var(--ademi-cinza), var(--ademi-cinza)) 23px 7px / calc(100% - 23px) 1px no-repeat;
   }
 
+  /* A linha segue até o fim do texto do último item. */
+  .ademi-ex__item:last-child .ademi-ex__marco {
+    grid-column: 1 / -1;
+  }
+
   .ademi-ex__marco--verde { --marco: var(--ademi-verde); }
   .ademi-ex__marco--amarelo { --marco: var(--ademi-amarelo); }
 
   .ademi-ex__texto {
-    min-height: 180px; /* mantém o alinhamento da linha do tempo; cresce com o texto */
     margin-top: 0;
   }
 
@@ -937,6 +965,18 @@
   .ademi-ex__desc {
     margin-top: 10px;
   }
+}
+
+@media (min-width: 992px) {
+  .ademi-ex .ademi-ex__swiper { --colunas: 4; }
+}
+
+@media (min-width: 1200px) {
+  .ademi-ex .ademi-ex__swiper { --colunas: 5; }
+}
+
+@media (min-width: 1400px) {
+  .ademi-ex .ademi-ex__swiper { --colunas: 6; }
 }
 
 /* ==========================================================================

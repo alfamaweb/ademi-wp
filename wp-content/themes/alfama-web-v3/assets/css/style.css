@@ -892,7 +892,7 @@ body:has(.aw-toast) .aw-whatsapp {
 /* --- Setas de carrossel (ei:arrow-up girado) ---------------------------- */
 .ademi-setas {
   display: flex;
-  gap: 16px;
+  gap: 0;
 }
 
 .ademi-seta {

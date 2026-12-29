@@ -95,6 +95,19 @@
 
 		sw.on('slideChange', marcar);
 		marcar();
+
+		// Tablet/desktop: o texto ocupa a coluna seguinte à da foto. Só mostra quem
+		// cabe inteiro (foto + texto); os vizinhos ficam só com o marco da linha.
+		function ocultarCortados() {
+			var n = Number(sw.params.slidesPerView) || 1;
+			sw.slides.forEach(function (slide, i) {
+				var cabe = i >= sw.activeIndex && i < sw.activeIndex + n;
+				slide.classList.toggle('is-cortado', n > 1 && !cabe);
+			});
+		}
+
+		sw.on('slideChange resize breakpoint', ocultarCortados);
+		ocultarCortados();
 	}
 
 	/* AdemiCast --------------------------------------------------------- */

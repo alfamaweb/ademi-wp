@@ -2,9 +2,11 @@
 /**
  * LP — "Galeria dos Ex-Presidentes e Linha do Tempo" (Figma 409:2151 / mobile 450:4751).
  *
- * Desktop: linha do tempo horizontal, itens alternando imagem em cima / texto
- * em cima, com marcador verde/amarelo. Mobile: um item por vez e seletor de
- * anos entre a foto e o texto. Um único carrossel atende os dois layouts.
+ * Desktop: linha do tempo horizontal com foto e texto lado a lado, alternando
+ * acima (verde) e abaixo (amarelo) da linha. Cada slide é uma coluna da linha e
+ * o texto ocupa a coluna seguinte; a coluna extra do último texto é o
+ * padding-right do carrossel (--colunas = slidesPerView + 1, no lp.css). Mobile: um item por vez e seletor
+ * de anos entre a foto e o texto. Um único carrossel atende os dois layouts.
  *
  * Campo: lp_ex_titulo. Itens: CPT ex_presidente (título = nome, imagem
  * destacada = retrato, campos periodo/ano_inicio/descricao).
@@ -54,8 +56,10 @@ wp_reset_postdata();
 				'spaceBetween' => 24,
 				'autoHeight'   => true,
 				'breakpoints'  => array(
-					'768'  => array('slidesPerView' => 3, 'spaceBetween' => 8, 'autoHeight' => false),
-					'1200' => array('slidesPerView' => 6, 'spaceBetween' => 8, 'autoHeight' => false),
+					'768'  => array('slidesPerView' => 2, 'spaceBetween' => 8, 'autoHeight' => false),
+					'992'  => array('slidesPerView' => 3, 'spaceBetween' => 8, 'autoHeight' => false),
+					'1200' => array('slidesPerView' => 4, 'spaceBetween' => 8, 'autoHeight' => false),
+					'1400' => array('slidesPerView' => 5, 'spaceBetween' => 8, 'autoHeight' => false),
 				),
 			))); ?>'>
 				<ol class="swiper-wrapper">

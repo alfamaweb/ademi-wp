@@ -6,6 +6,7 @@
 
 - Quem somos: coluna de texto com altura máxima (500px; 520px no mobile) e rolagem interna no texto
 - Associados: card só com a logo, clicável quando o campo "Link do site" está preenchido; carrossel com 2 / 3 / 4 / 5 / 6 itens (base / 576 / 768 / 992 / 1200px)
+- Ex-presidentes (a partir de 768px): foto e texto lado a lado, alternando acima e abaixo da linha do tempo; item que não cabe inteiro mostra só o marco
 - `group_ademi_associado.json`: removidos endereço, contatos, Instagram, e-mail e telefone
 
 ### Corrigido
