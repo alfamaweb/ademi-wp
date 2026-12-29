@@ -8,6 +8,10 @@
 - Associados: card só com a logo, clicável quando o campo "Link do site" está preenchido; carrossel com 2 / 3 / 4 / 5 / 6 itens (base / 576 / 768 / 992 / 1200px)
 - `group_ademi_associado.json`: removidos endereço, contatos, Instagram, e-mail e telefone
 
+### Corrigido
+
+- Associados: título cadastrado não aparecia — `noticia-modal.php` sobrescrevia a global `$post`, e a seção lia o campo da notícia em vez do da página
+
 ## ADEMI-SE 1.1.0 — 2026-12-22
 
 ### Adicionado

@@ -14,21 +14,23 @@
 
 defined('ABSPATH') || exit;
 
-$post = get_post($args['post_id'] ?? 0);
+// Não usar $post aqui: em template-part ela é a global do WP, e trocá-la faz as
+// seções seguintes da LP lerem os campos da notícia em vez dos da página.
+$noticia = get_post($args['post_id'] ?? 0);
 
-if (!$post) {
+if (!$noticia) {
 	return;
 }
 
-$url       = ademi_noticia_url($post);
-$titulo    = get_the_title($post);
+$url       = ademi_noticia_url($noticia);
+$titulo    = get_the_title($noticia);
 $instagram = ademi_rede_url('instagram');
 $whatsapp  = 'https://wa.me/?text=' . rawurlencode($titulo . ' — ' . $url);
 ?>
-<template id="ademi-noticia-<?php echo esc_attr($post->ID); ?>" data-slug="<?php echo esc_attr($post->post_name); ?>">
+<template id="ademi-noticia-<?php echo esc_attr($noticia->ID); ?>" data-slug="<?php echo esc_attr($noticia->post_name); ?>">
 	<div class="ademi-modal-noticia__grade">
 		<figure class="ademi-modal-noticia__midia">
-			<?php echo get_the_post_thumbnail($post, 'large', array('alt' => '', 'sizes' => '(min-width: 992px) 492px, 100vw')); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			<?php echo get_the_post_thumbnail($noticia, 'large', array('alt' => '', 'sizes' => '(min-width: 992px) 492px, 100vw')); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
 			<ul class="ademi-modal-noticia__compartilhe" aria-label="<?php esc_attr_e('Compartilhe', 'alfama-web'); ?>">
 				<li>
@@ -58,7 +60,7 @@ $whatsapp  = 'https://wa.me/?text=' . rawurlencode($titulo . ' — ' . $url);
 			<h2 class="ademi-modal-noticia__titulo" data-ademi-modal-titulo><?php echo esc_html($titulo); ?></h2>
 			<?php ademi_regra(); ?>
 			<div class="ademi-modal-noticia__corpo ademi-prosa">
-				<?php echo apply_filters('the_content', $post->post_content); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+				<?php echo apply_filters('the_content', $noticia->post_content); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			</div>
 		</div>
 	</div>
